@@ -1,0 +1,12 @@
+del *.res
+del *.jpg
+del *.swf
+del *.gif
+del *.htm*
+del *.cfg
+del *.dof
+del *.ddp
+del *.dcu
+del *.~*
+del *.exe
+del *.zip

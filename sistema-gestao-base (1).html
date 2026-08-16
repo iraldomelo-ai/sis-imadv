@@ -1,0 +1,1887 @@
+<div id="imadv-root">
+<h2 class="sr-only">Sistema de gestão Iraldo Melo Advocacia - módulo Pessoas, Processos, Casos, Gerador de Documentos e GED</h2>
+</div>
+
+<style>
+#imadv-root{--pje-blue:#173f78;--pje-blue-dark:#0c2c58;--pje-orange:#e07b1a;font-family:var(--font-sans);color:var(--text-primary)}
+#imadv-root *{box-sizing:border-box}
+#imadv-root .shell{display:flex;min-height:560px;border:0.5px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-2);transition:min-height 0.15s;position:relative}
+#imadv-root .shell.expanded{min-height:820px}
+#imadv-root .toolbar .expandbtn{margin-left:auto}
+#imadv-root .side{width:190px;background:var(--pje-blue);flex-shrink:0;padding:16px 0}
+#imadv-root .side .brand{color:#fff;font-size:14px;font-weight:500;padding:0 16px 16px;border-bottom:1px solid rgba(255,255,255,0.15);margin-bottom:8px}
+#imadv-root .side .brand small{display:block;color:rgba(255,255,255,0.6);font-size:11px;font-weight:400;margin-top:2px}
+#imadv-root .navbtn{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:none;color:rgba(255,255,255,0.82);padding:10px 16px;font-size:13px;cursor:pointer;text-align:left;border-radius:0}
+#imadv-root .navbtn i{font-size:17px}
+#imadv-root .navbtn:hover{background:rgba(255,255,255,0.08)}
+#imadv-root .navbtn.active{background:rgba(255,255,255,0.14);color:#fff;border-left:3px solid var(--pje-orange);padding-left:13px}
+#imadv-root .main{flex:1;padding:20px 24px;min-width:0}
+#imadv-root .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+#imadv-root .toolbar h3{font-size:18px;font-weight:500;margin:0}
+#imadv-root .toolbar .sub{font-size:13px;color:var(--text-secondary);margin-top:2px}
+#imadv-root button.primary{background:var(--pje-blue);color:#fff;border:none;height:36px;padding:0 16px;border-radius:var(--radius);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#imadv-root button.primary:hover{background:var(--pje-blue-dark)}
+#imadv-root button.ghostbtn{background:transparent;border:0.5px solid var(--border-strong);height:32px;padding:0 10px;border-radius:var(--radius);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--text-secondary)}
+#imadv-root button.ghostbtn:hover{background:var(--surface-1)}
+#imadv-root button.iconbtn{background:transparent;border:0.5px solid var(--border);width:28px;height:28px;border-radius:var(--radius);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary)}
+#imadv-root button.iconbtn:hover{background:var(--surface-1);color:var(--text-primary)}
+#imadv-root button.iconbtn.danger:hover{color:var(--text-danger);border-color:var(--border-danger)}
+#imadv-root input,#imadv-root select,#imadv-root textarea{font-family:var(--font-sans)}
+#imadv-root .searchrow{display:flex;gap:8px;margin-bottom:14px}
+#imadv-root .searchrow input{flex:1}
+#imadv-root table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+#imadv-root thead th{text-align:left;font-weight:500;color:var(--text-secondary);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border-strong)}
+#imadv-root tbody td{padding:9px 10px;border-bottom:0.5px solid var(--border);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imadv-root tbody tr:hover{background:var(--surface-1)}
+#imadv-root .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+#imadv-root .badge.b-blue{background:var(--bg-accent);color:var(--text-accent)}
+#imadv-root .badge.b-green{background:var(--bg-success);color:var(--text-success)}
+#imadv-root .badge.b-gray{background:var(--surface-1);color:var(--text-secondary)}
+#imadv-root .badge.b-amber{background:var(--bg-warning);color:var(--text-warning)}
+#imadv-root .actioncell{display:flex;gap:5px}
+#imadv-root .empty{padding:48px 20px;text-align:center;color:var(--text-secondary);font-size:13px}
+#imadv-root .empty i{font-size:28px;display:block;margin-bottom:10px;color:var(--text-muted)}
+#imadv-root .modal-wrap{min-height:100%;background:rgba(4,20,45,0.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px}
+#imadv-root .modal{background:var(--surface-2);border-radius:12px;width:560px;max-width:100%;padding:0;border:0.5px solid var(--border)}
+#imadv-root .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-strong);background:var(--pje-blue);border-radius:12px 12px 0 0}
+#imadv-root .modal-head h4{margin:0;font-size:15px;font-weight:500;color:#fff}
+#imadv-root .modal-body{padding:18px;max-height:60vh;overflow-y:auto}
+#imadv-root .modal-foot{padding:14px 18px;border-top:1px solid var(--border-strong);display:flex;justify-content:flex-end;gap:8px}
+#imadv-root .field{margin-bottom:12px}
+#imadv-root .field label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:4px}
+#imadv-root .field input,#imadv-root .field select,#imadv-root .field textarea{width:100%}
+#imadv-root .field textarea{min-height:60px;resize:vertical}
+#imadv-root .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#imadv-root .tabsrow{display:flex;gap:4px;border-bottom:1px solid var(--border-strong);margin-bottom:14px}
+#imadv-root .tabbtn{background:transparent;border:none;padding:8px 12px;font-size:13px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent}
+#imadv-root .tabbtn.active{color:var(--pje-blue);border-bottom-color:var(--pje-blue);font-weight:500}
+#imadv-root .vinclist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+#imadv-root .vincrow{display:flex;align-items:center;gap:8px;background:var(--surface-1);border-radius:var(--radius);padding:6px 8px}
+#imadv-root .vincrow select,#imadv-root .vincrow input{flex:1}
+#imadv-root .err{color:var(--text-danger);font-size:12px;margin-top:4px}
+#imadv-root .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+#imadv-root .mcard{background:var(--surface-1);border-radius:var(--radius);padding:12px 14px}
+#imadv-root .mcard .n{font-size:22px;font-weight:500}
+#imadv-root .mcard .l{font-size:12px;color:var(--text-secondary)}
+#imadv-root .tree{font-size:13px}
+#imadv-root .tnode{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:var(--radius);cursor:pointer}
+#imadv-root .tnode:hover{background:var(--surface-1)}
+#imadv-root .tnode.active{background:var(--bg-accent);color:var(--text-accent)}
+#imadv-root .doclist{display:flex;flex-direction:column;gap:6px}
+#imadv-root .docrow{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-1);border-radius:var(--radius)}
+#imadv-root .docrow .dname{flex:1;font-size:13px}
+#imadv-root .docrow .dcat{font-size:11px;color:var(--text-secondary)}
+#imadv-root .twocol{display:grid;grid-template-columns:200px 1fr;gap:16px}
+#imadv-root .panel{background:var(--surface-1);border-radius:var(--radius);padding:12px}
+#imadv-root .tplcard{border:0.5px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;cursor:pointer}
+#imadv-root .tplcard:hover{border-color:var(--border-strong);background:var(--surface-1)}
+#imadv-root .tplcard .tn{font-size:13px;font-weight:500}
+#imadv-root .tplcard .td{font-size:12px;color:var(--text-secondary);margin-top:2px}
+#imadv-root .preview{white-space:pre-wrap;font-size:13px;line-height:1.6;background:#fff;color:#111;border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;min-height:200px}
+#imadv-root .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#imadv-root .kcol{background:var(--surface-1);border-radius:var(--radius);padding:10px;min-height:200px}
+#imadv-root .kcol h5{font-size:13px;font-weight:500;margin:0 0 10px;padding:0 4px}
+#imadv-root .kcard{background:var(--surface-2);border:0.5px solid var(--border);border-radius:var(--radius);padding:10px;margin-bottom:8px;cursor:grab}
+#imadv-root .kcard.dragging{opacity:0.4}
+#imadv-root .kcard .kt{font-size:13px;font-weight:500}
+#imadv-root .kcard .kd{font-size:11px;color:var(--text-secondary);margin-top:4px}
+#imadv-root .kcol.dragover{outline:2px dashed var(--pje-blue);outline-offset:-4px}
+#imadv-root .agendaitem{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:0.5px solid var(--border)}
+#imadv-root .agendaitem .adate{width:64px;flex-shrink:0;font-size:12px;color:var(--text-secondary);font-weight:500}
+#imadv-root .funil{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#imadv-root .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#imadv-root .barrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#imadv-root .barrow .blabel{width:110px;font-size:12px;color:var(--text-secondary);flex-shrink:0}
+#imadv-root .barrow .btrack{flex:1;height:16px;background:var(--surface-1);border-radius:4px;overflow:hidden}
+#imadv-root .barrow .bfill{height:100%;background:var(--pje-blue)}
+#imadv-root .barrow .bval{width:34px;text-align:right;font-size:12px;color:var(--text-secondary)}
+#imadv-root .printsheet{background:#fff;color:#111;padding:24px;font-size:12px;line-height:1.6}
+#imadv-root .printsheet .psig{margin-top:24px;padding-top:12px;border-top:1px solid #ccc;font-size:10px;color:#444}
+#imadv-root .printsheet .pbarcode{margin-top:16px;text-align:center}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.0/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+(function(){
+  const STORE_KEY='imadv_base_v1';
+  let state={pessoas:[],processos:[],casos:[],documentos:[],modelos:[],andamentos:[],atendimentos:[],contratos:[],despesas:[],tarefas:[],compromissos:[],usuarios:[],auditoria:[],oportunidades:[],mensagens:[],config:{},notificacoes:[],portalPessoaId:null,pastas:[],tribunais:[],expanded:false,view:'painel',editingId:null,editingType:null,search:'',gedFiltro:{tipo:'todos',id:null},geradorTplId:null,geradorAlvo:null,andamentoFiltroProc:null,financeiroTab:'contratos'};
+
+  function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+  async function load(){
+    try{
+      const r=await window.storage.get(STORE_KEY,false);
+      if(r&&r.value){const d=JSON.parse(r.value);state.pessoas=d.pessoas||[];state.processos=d.processos||[];state.casos=d.casos||[];state.documentos=d.documentos||[];state.modelos=d.modelos||[];state.andamentos=d.andamentos||[];state.atendimentos=d.atendimentos||[];state.contratos=d.contratos||[];state.despesas=d.despesas||[];state.tarefas=d.tarefas||[];state.compromissos=d.compromissos||[];state.usuarios=d.usuarios||[];state.auditoria=d.auditoria||[];state.oportunidades=d.oportunidades||[];state.mensagens=d.mensagens||[];state.config=d.config||{};state.notificacoes=d.notificacoes||[];state.pastas=d.pastas||[];state.tribunais=d.tribunais||[]}
+    }catch(e){}
+    if(state.pessoas.length===0&&state.processos.length===0&&state.casos.length===0){
+      state.pessoas=[
+        {id:uid(),tipo:'fisica',nome:'Maria das Graças Sousa',documento:'123.456.789-00',telefone:'(88) 99999-1010',email:'maria.gracas@email.com',status:'ativo'},
+        {id:uid(),tipo:'juridica',nome:'Comercial Nordeste Ltda',documento:'12.345.678/0001-90',telefone:'(88) 3611-2020',email:'contato@comercialnordeste.com',status:'ativo'}
+      ];
+    }
+    if(state.modelos.length===0){
+      state.modelos=[
+        {id:uid(),nome:'Procuração ad judicia',descricao:'Procuração geral para foro',corpo:'PROCURAÇÃO\n\nOUTORGANTE: {{PESSOA.NOME}}, portador(a) do documento {{PESSOA.DOCUMENTO}}.\n\nOUTORGADO: Iraldo Filho da Silva Melo, advogado, OAB-CE 42.413-A.\n\nPelo presente instrumento, o(a) outorgante nomeia e constitui seu(sua) bastante procurador(a) o(a) outorgado(a) acima qualificado(a), a quem confere amplos poderes para o foro em geral, podendo praticar todos os atos necessários à defesa de seus interesses, inclusive os poderes especiais para transigir, desistir, receber e dar quitação.\n\nTianguá-CE, {{DATA.HOJE}}.\n\n_________________________________\n{{PESSOA.NOME}}'},
+        {id:uid(),nome:'Contrato de honorários',descricao:'Contrato simples de prestação de serviços advocatícios',corpo:'CONTRATO DE PRESTAÇÃO DE SERVIÇOS ADVOCATÍCIOS\n\nCONTRATANTE: {{PESSOA.NOME}}, documento {{PESSOA.DOCUMENTO}}.\n\nCONTRATADO: Iraldo Melo Advocacia, OAB-CE 42.413-A, com sede em Tianguá-CE.\n\nAs partes acima identificadas firmam o presente contrato de prestação de serviços advocatícios referente ao caso: {{CASO.TITULO}}.\n\nTianguá-CE, {{DATA.HOJE}}.'}
+      ];
+    }
+    if(state.usuarios.length===0){
+      state.usuarios=[{id:uid(),nome:'Iraldo Filho da Silva Melo',perfil:'admin',email:'iraldo@imadv.com.br',status:'ativo'}];
+    }
+    if(Object.keys(state.config).length===0){
+      state.config={nomeEscritorio:'Iraldo Melo Advocacia',oab:'OAB-CE: 42.413-A',cidade:'Tianguá-CE',telefone:'',email:''};
+    }
+    if(state.tribunais.length===0){
+      state.tribunais=[
+        {id:uid(),nome:'TJCE',instancia:'1º Grau',endereco:'Fórum de Tianguá-CE',telefone:'',email:'',whatsapp:''},
+        {id:uid(),nome:'TRT7',instancia:'1º Grau',endereco:'',telefone:'',email:'',whatsapp:''}
+      ];
+    }
+    render();
+  }
+
+  async function persist(){
+    try{await window.storage.set(STORE_KEY,JSON.stringify({pessoas:state.pessoas,processos:state.processos,casos:state.casos,documentos:state.documentos,modelos:state.modelos,andamentos:state.andamentos,atendimentos:state.atendimentos,contratos:state.contratos,despesas:state.despesas,tarefas:state.tarefas,compromissos:state.compromissos,usuarios:state.usuarios,auditoria:state.auditoria,oportunidades:state.oportunidades,mensagens:state.mensagens,config:state.config,notificacoes:state.notificacoes,pastas:state.pastas,tribunais:state.tribunais}),false)}catch(e){}
+  }
+
+  function fmtDoc(v){return v||'-'}
+
+  function logAudit(acao,detalhe){
+    state.auditoria.unshift({id:uid(),data:new Date().toLocaleString('pt-BR'),acao,detalhe});
+    if(state.auditoria.length>500)state.auditoria=state.auditoria.slice(0,500);
+  }
+
+  function codigoBarrasHoje(){
+    const d=new Date();
+    const p=n=>String(n).padStart(2,'0');
+    return p(d.getDate())+p(d.getMonth()+1)+d.getFullYear()+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+  }
+
+  function abrirImpressao(titulo,corpoHtml,linkParaQr){
+    const win=window.open('','_blank');
+    if(!win)return;
+    const codigo=codigoBarrasHoje();
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${titulo}</title>
+      <style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.6;text-align:justify;color:#111;padding:32px}
+      h1{font-size:14pt;font-weight:bold;text-align:center;text-transform:uppercase}
+      .footer{margin-top:40px;text-align:center}
+      svg{max-width:220px}
+      #qr{margin-top:8px}
+      </style></head><body>
+      <h1>${titulo}</h1>
+      <div>${corpoHtml}</div>
+      <div class="footer">
+        <svg id="barcode"></svg>
+        ${linkParaQr?'<div id="qr"></div>':''}
+      </div>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.0/JsBarcode.all.min.js"><\/script>
+      ${linkParaQr?'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>':''}
+      <script>
+        window.onload=function(){
+          if(window.JsBarcode)JsBarcode("#barcode","${codigo}",{fontSize:10,height:30,displayValue:true});
+          ${linkParaQr?`if(window.QRCode)new QRCode(document.getElementById('qr'),{text:${JSON.stringify(linkParaQr)},width:96,height:96});`:''}
+          setTimeout(function(){window.print();},400);
+        };
+      <\/script>
+      </body></html>`);
+    win.document.close();
+  }
+
+  async function assinarEletronicamente(texto,nomeUsuario){
+    const enc=new TextEncoder().encode(texto+nomeUsuario+Date.now());
+    const buf=await crypto.subtle.digest('SHA-256',enc);
+    const hash=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
+    const dataAssinatura=new Date().toLocaleString('pt-BR');
+    return `\n\n_________________________________\nAssinado eletronicamente por ${nomeUsuario}\nEm ${dataAssinatura} - hash ${hash}\nAssinatura eletrônica simples nos termos da MP 2.200-2/2001`;
+  }
+
+  function pessoaNome(id){const p=state.pessoas.find(x=>x.id===id);return p?p.nome:'(pessoa removida)'}
+
+  function root(){return document.getElementById('imadv-root')}
+
+  function render(){
+    const r=root();
+    r.innerHTML=`
+      <div class="shell ${state.expanded?'expanded':''}">
+        <div class="side">
+          <div class="brand">Iraldo Melo Advocacia<small>Sistema de gestão</small></div>
+          ${navBtn('painel','ti-layout-dashboard','Painel')}
+          ${navBtn('pessoas','ti-users','Pessoas')}
+          ${navBtn('atendimentos','ti-headset','Atendimentos')}
+          ${navBtn('processos','ti-gavel','Processos')}
+          ${navBtn('casos','ti-briefcase','Casos')}
+          ${navBtn('gerador','ti-file-text','Gerador de documentos')}
+          ${navBtn('ged','ti-folder','GED')}
+          ${navBtn('andamentos','ti-timeline','Publicações e andamentos')}
+          ${navBtn('financeiro','ti-cash','Financeiro')}
+          ${navBtn('tarefas','ti-checklist','Tarefas')}
+          ${navBtn('agenda','ti-calendar','Agenda')}
+          ${navBtn('usuarios','ti-shield-lock','Usuários')}
+          ${navBtn('auditoria','ti-history','Auditoria')}
+          ${navBtn('crm','ti-target-arrow','Captação')}
+          ${navBtn('relatorios','ti-report-analytics','Relatórios')}
+          ${navBtn('comunicacoes','ti-message-circle','Comunicações')}
+          ${navBtn('configuracoes','ti-settings','Configurações')}
+          ${navBtn('notificacoes','ti-bell','Notificações')}
+          ${navBtn('portal','ti-user-circle','Portal do cliente')}
+          ${navBtn('arquivo','ti-archive','Arquivo')}
+          ${navBtn('contatos','ti-building-bank','Contatos')}
+        </div>
+        <button class="iconbtn" id="btn-expand" style="position:absolute;top:10px;right:14px;z-index:5" aria-label="Alternar tamanho"><i class="ti ${state.expanded?'ti-arrows-minimize':'ti-arrows-maximize'}" aria-hidden="true"></i></button>
+        <div class="main" id="main"></div>
+      </div>
+    `;
+    bindNav();
+    document.getElementById('btn-expand').addEventListener('click',()=>{state.expanded=!state.expanded;render();});
+    renderView();
+  }
+
+  function navBtn(key,icon,label){
+    return `<button class="navbtn ${state.view===key?'active':''}" data-nav="${key}"><i class="ti ${icon}" aria-hidden="true"></i>${label}</button>`;
+  }
+  function bindNav(){
+    root().querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{state.view=b.getAttribute('data-nav');state.search='';render();}));
+  }
+
+  function renderView(){
+    const main=document.getElementById('main');
+    if(state.view==='painel')return renderPainel(main);
+    if(state.view==='pessoas')return renderPessoas(main);
+    if(state.view==='processos')return renderProcessos(main);
+    if(state.view==='casos')return renderCasos(main);
+    if(state.view==='gerador')return renderGerador(main);
+    if(state.view==='ged')return renderGed(main);
+    if(state.view==='andamentos')return renderAndamentos(main);
+    if(state.view==='atendimentos')return renderAtendimentos(main);
+    if(state.view==='financeiro')return renderFinanceiro(main);
+    if(state.view==='tarefas')return renderTarefas(main);
+    if(state.view==='agenda')return renderAgenda(main);
+    if(state.view==='usuarios')return renderUsuarios(main);
+    if(state.view==='auditoria')return renderAuditoria(main);
+    if(state.view==='crm')return renderCrm(main);
+    if(state.view==='relatorios')return renderRelatorios(main);
+    if(state.view==='comunicacoes')return renderComunicacoes(main);
+    if(state.view==='configuracoes')return renderConfiguracoes(main);
+    if(state.view==='notificacoes')return renderNotificacoes(main);
+    if(state.view==='portal')return renderPortal(main);
+    if(state.view==='arquivo')return renderArquivo(main);
+    if(state.view==='contatos')return renderContatos(main);
+  }
+
+  function todosAlvos(){
+    return [
+      ...state.pessoas.map(p=>({id:p.id,tipo:'pessoa',label:'Pessoa: '+p.nome})),
+      ...state.processos.map(p=>({id:p.id,tipo:'processo',label:'Processo: '+p.numeroCnj})),
+      ...state.casos.map(c=>({id:c.id,tipo:'caso',label:'Caso: '+c.titulo}))
+    ];
+  }
+
+  function resolveVars(alvo){
+    const vars={};
+    vars['DATA.HOJE']=new Date().toLocaleDateString('pt-BR');
+    if(!alvo)return vars;
+    if(alvo.tipo==='pessoa'){
+      const p=state.pessoas.find(x=>x.id===alvo.id);
+      if(p){vars['PESSOA.NOME']=p.nome;vars['PESSOA.DOCUMENTO']=p.documento||'';vars['PESSOA.EMAIL']=p.email||'';vars['PESSOA.TELEFONE']=p.telefone||'';}
+    }
+    if(alvo.tipo==='processo'){
+      const pr=state.processos.find(x=>x.id===alvo.id);
+      if(pr){vars['PROCESSO.NUMERO']=pr.numeroCnj;vars['PROCESSO.TRIBUNAL']=pr.tribunal;vars['PROCESSO.STATUS']=pr.status;
+        const cli=(pr.vinculos||[]).find(v=>v.papel==='cliente');
+        if(cli){const p=state.pessoas.find(x=>x.id===cli.pessoaId);if(p){vars['PESSOA.NOME']=p.nome;vars['PESSOA.DOCUMENTO']=p.documento||'';}}
+      }
+    }
+    if(alvo.tipo==='caso'){
+      const c=state.casos.find(x=>x.id===alvo.id);
+      if(c){vars['CASO.TITULO']=c.titulo;vars['CASO.AREA']=c.area||'';vars['CASO.STATUS']=c.status;
+        if(c.clienteId){const p=state.pessoas.find(x=>x.id===c.clienteId);if(p){vars['PESSOA.NOME']=p.nome;vars['PESSOA.DOCUMENTO']=p.documento||'';}}
+      }
+    }
+    return vars;
+  }
+
+  function fillTemplate(corpo,vars){
+    return corpo.replace(/\{\{([A-Z_.]+)\}\}/g,(m,key)=>vars[key]!==undefined?vars[key]:m);
+  }
+
+  // ---------- GERADOR DE DOCUMENTOS ----------
+  function renderGerador(main){
+    const alvos=todosAlvos();
+    const tpl=state.modelos.find(t=>t.id===state.geradorTplId)||state.modelos[0];
+    if(tpl&&!state.geradorTplId)state.geradorTplId=tpl.id;
+    const vars=resolveVars(state.geradorAlvo);
+    const previewTxt=tpl?fillTemplate(tpl.corpo,vars):'';
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Gerador de documentos</h3><div class="sub">Modelos com variáveis preenchidas automaticamente a partir do cadastro</div></div>
+        <button class="primary" id="btn-new-tpl"><i class="ti ti-plus" aria-hidden="true"></i>Novo modelo</button>
+      </div>
+      <div class="twocol">
+        <div>
+          ${state.modelos.map(t=>`<div class="tplcard ${t.id===state.geradorTplId?'active':''}" data-tpl="${t.id}" style="${t.id===state.geradorTplId?'border-color:var(--pje-blue);background:var(--bg-accent)':''}">
+            <div class="tn">${t.nome}</div><div class="td">${t.descricao||''}</div>
+          </div>`).join('')}
+        </div>
+        <div>
+          <div class="field"><label>Aplicar aos dados de</label>
+            <select id="f-alvo"><option value="">Não vincular (ver variáveis em branco)</option>
+            ${alvos.map(a=>`<option value="${a.tipo}:${a.id}" ${state.geradorAlvo&&state.geradorAlvo.tipo===a.tipo&&state.geradorAlvo.id===a.id?'selected':''}>${a.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="preview" id="preview">${(previewTxt||'Selecione um modelo.').replace(/</g,'&lt;')}</div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="ghostbtn" id="btn-copy"><i class="ti ti-copy" aria-hidden="true"></i>Copiar texto</button>
+            <button class="primary" id="btn-save-ged"><i class="ti ti-folder" aria-hidden="true"></i>Salvar no GED</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-new-tpl').addEventListener('click',()=>openTplForm());
+    root().querySelectorAll('[data-tpl]').forEach(c=>c.addEventListener('click',()=>{state.geradorTplId=c.getAttribute('data-tpl');renderView();}));
+    document.getElementById('f-alvo').addEventListener('change',e=>{
+      if(!e.target.value){state.geradorAlvo=null;}else{const[tipo,id]=e.target.value.split(':');state.geradorAlvo={tipo,id};}
+      renderView();
+    });
+    document.getElementById('btn-copy').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(previewTxt);}catch(e){}
+    });
+    document.getElementById('btn-save-ged').addEventListener('click',()=>{
+      if(!tpl)return;
+      const alvo=state.geradorAlvo;
+      state.documentos.push({id:uid(),nome:tpl.nome+' - '+new Date().toLocaleDateString('pt-BR'),categoria:'Gerado pelo sistema',conteudo:previewTxt,vinculoTipo:alvo?alvo.tipo:null,vinculoId:alvo?alvo.id:null,criadoEm:Date.now()});
+      persist();
+      state.view='ged';state.gedFiltro=alvo?{tipo:alvo.tipo,id:alvo.id}:{tipo:'todos',id:null};
+      render();
+    });
+  }
+
+  function openTplForm(){
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Novo modelo de documento</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Nome do modelo</label><input id="f-nome" placeholder="Ex: Petição inicial padrão"></div>
+          <div class="field"><label>Descrição</label><input id="f-desc" placeholder="Curta descrição do uso do modelo"></div>
+          <div class="field"><label>Corpo do documento (use {{PESSOA.NOME}}, {{PESSOA.DOCUMENTO}}, {{CASO.TITULO}}, {{PROCESSO.NUMERO}}, {{DATA.HOJE}} etc.)</label><textarea id="f-corpo" style="min-height:160px"></textarea></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const nome=overlay.querySelector('#f-nome').value.trim();
+      const corpo=overlay.querySelector('#f-corpo').value;
+      const errBox=overlay.querySelector('#form-err');
+      if(!nome||!corpo.trim()){errBox.innerHTML='<div class="err">Informe o nome e o corpo do modelo.</div>';return;}
+      state.modelos.push({id:uid(),nome,descricao:overlay.querySelector('#f-desc').value.trim(),corpo});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- GED ----------
+  const CATEGORIAS_GED=['00 - Documentos pessoais','01 - Petições','02 - Decisões e sentenças','03 - Comprovantes','04 - Correspondências','05 - Contratos','06 - Certidões','07 - Provas','99 - Outros'];
+  function renderGed(main){
+    const filtro=state.gedFiltro;
+    const docs=state.documentos.filter(d=>{
+      if(filtro.tipo==='todos')return true;
+      return d.vinculoTipo===filtro.tipo&&d.vinculoId===filtro.id;
+    });
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>GED</h3><div class="sub">Gestão eletrônica de documentos, organizada por pessoa, processo e caso</div></div>
+        <button class="primary" id="btn-new-doc"><i class="ti ti-upload" aria-hidden="true"></i>Novo documento</button>
+      </div>
+      <div class="twocol">
+        <div class="panel tree">
+          <div class="tnode ${filtro.tipo==='todos'?'active':''}" data-tree="todos:null"><i class="ti ti-folder" aria-hidden="true"></i>Todos os documentos</div>
+          ${state.pessoas.map(p=>`<div class="tnode ${filtro.tipo==='pessoa'&&filtro.id===p.id?'active':''}" data-tree="pessoa:${p.id}"><i class="ti ti-user" aria-hidden="true"></i>${p.nome}</div>`).join('')}
+          ${state.processos.map(p=>`<div class="tnode ${filtro.tipo==='processo'&&filtro.id===p.id?'active':''}" data-tree="processo:${p.id}"><i class="ti ti-gavel" aria-hidden="true"></i>${p.numeroCnj}</div>`).join('')}
+          ${state.casos.map(c=>`<div class="tnode ${filtro.tipo==='caso'&&filtro.id===c.id?'active':''}" data-tree="caso:${c.id}"><i class="ti ti-briefcase" aria-hidden="true"></i>${c.titulo}</div>`).join('')}
+        </div>
+        <div>
+          ${filtro.tipo==='processo'?'<button class="ghostbtn" id="btn-cronologia" style="margin-bottom:10px"><i class="ti ti-timeline" aria-hidden="true"></i>Ver cronologia deste processo</button>':''}
+          ${docs.length===0?`<div class="empty"><i class="ti ti-folder-open" aria-hidden="true"></i>Nenhum documento nesta pasta.</div>`:`
+          <div class="doclist">
+          ${docs.map(d=>`<div class="docrow">
+            <i class="ti ti-file-text" aria-hidden="true"></i>
+            <div class="dname">${d.nome}<div class="dcat">${d.categoria||'Sem categoria'}</div></div>
+            <button class="iconbtn" data-view-doc="${d.id}" aria-label="Visualizar"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-doc="${d.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div>`).join('')}
+          </div>`}
+        </div>
+      </div>
+    `;
+    root().querySelectorAll('[data-tree]').forEach(n=>n.addEventListener('click',()=>{
+      const[tipo,id]=n.getAttribute('data-tree').split(':');
+      state.gedFiltro={tipo,id:id==='null'?null:id};renderView();
+    }));
+    document.getElementById('btn-new-doc').addEventListener('click',()=>openDocForm());
+    const cronBtn=document.getElementById('btn-cronologia');
+    if(cronBtn)cronBtn.addEventListener('click',()=>viewCronologia(filtro.id));
+    root().querySelectorAll('[data-view-doc]').forEach(b=>b.addEventListener('click',()=>viewDoc(b.getAttribute('data-view-doc'))));
+    root().querySelectorAll('[data-del-doc]').forEach(b=>b.addEventListener('click',()=>{
+      state.documentos=state.documentos.filter(d=>d.id!==b.getAttribute('data-del-doc'));persist();renderView();
+    }));
+  }
+
+  function viewDoc(id){
+    const d=state.documentos.find(x=>x.id===id);
+    if(!d)return;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`<div class="modal" style="width:640px">
+      <div class="modal-head"><h4>${d.nome}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="modal-body"><div class="preview" id="doc-content">${(d.conteudo||'(sem conteúdo de texto - documento apenas com metadados)').replace(/</g,'&lt;')}</div></div>
+      <div class="modal-foot">
+        <button class="ghostbtn" id="btn-assinar"><i class="ti ti-signature" aria-hidden="true"></i>Assinar eletronicamente</button>
+        <button class="ghostbtn" id="btn-print-doc"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir</button>
+        <button class="ghostbtn" id="cancel-modal">Fechar</button>
+      </div>
+    </div>`;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#btn-print-doc').addEventListener('click',()=>{
+      abrirImpressao(d.nome,(d.conteudo||'').replace(/\n/g,'<br>'),d.linkPasta||null);
+    });
+    overlay.querySelector('#btn-assinar').addEventListener('click',async()=>{
+      const nomeUsuario=state.usuarios[0]?state.usuarios[0].nome:'Usuário do sistema';
+      const senha=prompt('Digite sua senha para confirmar a assinatura eletrônica:');
+      if(!senha)return;
+      const assinatura=await assinarEletronicamente(d.conteudo||d.nome,nomeUsuario);
+      d.conteudo=(d.conteudo||'')+assinatura;
+      logAudit('Documento assinado eletronicamente',d.nome);
+      persist();
+      overlay.querySelector('#doc-content').innerHTML=d.conteudo.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    });
+  }
+
+  function viewCronologia(processoId){
+    const proc=state.processos.find(p=>p.id===processoId);
+    if(!proc)return;
+    const eventos=state.andamentos.filter(a=>a.processoId===processoId).sort((a,b)=>b.data.localeCompare(a.data));
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`<div class="modal">
+      <div class="modal-head"><h4>Cronologia - ${proc.numeroCnj}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="modal-body">
+        ${eventos.length===0?'<div style="font-size:12px;color:var(--text-muted)">Nenhum andamento registrado para este processo.</div>':
+        eventos.map(e=>`<div class="agendaitem"><div class="adate">${e.data}</div><div style="flex:1"><div style="font-size:13px">${e.descricao}</div><div style="font-size:11px;color:var(--text-secondary)">${e.origem==='tribunal'?'Tribunal':'Interno'}</div></div></div>`).join('')}
+      </div>
+      <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Fechar</button></div>
+    </div>`;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+  }
+
+  function openDocForm(){
+    const alvos=todosAlvos();
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Novo documento</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Nome do documento</label><input id="f-nome" placeholder="Ex: RG do cliente"></div>
+          <div class="field"><label>Categoria</label><select id="f-cat">${CATEGORIAS_GED.map(c=>`<option>${c}</option>`).join('')}</select></div>
+          <div class="field"><label>Vincular a</label>
+            <select id="f-alvo"><option value="">Sem vínculo</option>
+            ${alvos.map(a=>`<option value="${a.tipo}:${a.id}">${a.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Conteúdo em texto (opcional - upload de arquivo binário depende de integração futura com armazenamento de arquivos)</label><textarea id="f-conteudo" placeholder="Cole aqui o texto do documento, se aplicável"></textarea></div>
+          <div class="field"><label>Ou extrair texto automaticamente de um PDF ou imagem</label>
+            <input type="file" id="f-file-extract" accept="application/pdf,image/*">
+            <div id="extract-status" style="font-size:12px;color:var(--text-secondary);margin-top:6px"></div>
+          </div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#f-file-extract').addEventListener('change',async e=>{
+      const file=e.target.files[0];
+      if(!file)return;
+      const statusBox=overlay.querySelector('#extract-status');
+      const textarea=overlay.querySelector('#f-conteudo');
+      statusBox.textContent='Extraindo texto...';
+      try{
+        if(file.type==='application/pdf'){
+          if(!window.pdfjsLib){statusBox.textContent='Biblioteca de PDF não carregou. Tente novamente.';return;}
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const buf=await file.arrayBuffer();
+          const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+          let texto='';
+          for(let i=1;i<=pdf.numPages;i++){
+            const page=await pdf.getPage(i);
+            const content=await page.getTextContent();
+            texto+=content.items.map(it=>it.str).join(' ')+'\n\n';
+          }
+          textarea.value=texto.trim();
+          statusBox.textContent=texto.trim()?`Texto extraído de ${pdf.numPages} página(s).`:'Nenhum texto encontrado (o PDF pode ser uma imagem escaneada - tente subir como imagem para OCR).';
+        }else if(file.type.startsWith('image/')){
+          if(!window.Tesseract){statusBox.textContent='Biblioteca de OCR não carregou. Tente novamente.';return;}
+          const result=await window.Tesseract.recognize(file,'por');
+          textarea.value=result.data.text.trim();
+          statusBox.textContent='Texto reconhecido por OCR (revise antes de salvar).';
+        }else{
+          statusBox.textContent='Formato não suportado para extração automática.';
+        }
+      }catch(err){
+        statusBox.textContent='Não foi possível extrair o texto deste arquivo.';
+      }
+    });
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const nome=overlay.querySelector('#f-nome').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!nome){errBox.innerHTML='<div class="err">Informe o nome do documento.</div>';return;}
+      const alvoVal=overlay.querySelector('#f-alvo').value;
+      let vinculoTipo=null,vinculoId=null;
+      if(alvoVal){const[t,i]=alvoVal.split(':');vinculoTipo=t;vinculoId=i;}
+      state.documentos.push({id:uid(),nome,categoria:overlay.querySelector('#f-cat').value.trim(),conteudo:overlay.querySelector('#f-conteudo').value,vinculoTipo,vinculoId,criadoEm:Date.now()});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  function renderPainel(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Painel</h3><div class="sub">Visão geral da base do escritório</div></div></div>
+      <div class="metrics">
+        <div class="mcard"><div class="n">${state.pessoas.length}</div><div class="l">Pessoas cadastradas</div></div>
+        <div class="mcard"><div class="n">${state.processos.length}</div><div class="l">Processos</div></div>
+        <div class="mcard"><div class="n">${state.casos.length}</div><div class="l">Casos</div></div>
+      </div>
+      <div class="empty"><i class="ti ti-building-bank" aria-hidden="true"></i>Use o menu lateral para cadastrar pessoas, processos e casos.</div>
+    `;
+  }
+
+  // ---------- PESSOAS ----------
+  const PAPEIS=[['cliente','Cliente'],['adverso','Adverso'],['advogado','Advogado'],['advogado_adverso','Advogado adverso'],['testemunha','Testemunha'],['terceiro','Terceiro']];
+
+  function exportarExcel(nomeArquivo,linhas){
+    if(!window.XLSX){alert('Biblioteca de Excel ainda não carregou. Tente novamente em instantes.');return;}
+    const ws=window.XLSX.utils.json_to_sheet(linhas);
+    const wb=window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(wb,ws,'Dados');
+    window.XLSX.writeFile(wb,nomeArquivo);
+  }
+
+  function importarExcel(file,onRows){
+    if(!window.XLSX){alert('Biblioteca de Excel ainda não carregou. Tente novamente em instantes.');return;}
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const wb=window.XLSX.read(e.target.result,{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=window.XLSX.utils.sheet_to_json(ws,{defval:''});
+      onRows(rows);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function renderPessoas(main){
+    const list=state.pessoas.filter(p=>!state.search||p.nome.toLowerCase().includes(state.search.toLowerCase())||(p.documento||'').includes(state.search));
+    main.innerHTML=`
+      <div class="toolbar">
+        <div><h3>Pessoas</h3><div class="sub">Clientes, adversos, advogados, testemunhas e terceiros - cadastro único</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="ghostbtn" id="btn-export-pessoa"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Exportar Excel</button>
+          <label class="ghostbtn" style="cursor:pointer;margin:0">
+            <i class="ti ti-upload" aria-hidden="true"></i>Importar Excel
+            <input type="file" id="input-import-pessoa" accept=".xlsx,.xls,.csv" style="display:none">
+          </label>
+          <button class="primary" id="btn-new-pessoa"><i class="ti ti-plus" aria-hidden="true"></i>Nova pessoa</button>
+        </div>
+      </div>
+      <div class="searchrow"><input id="search-pessoa" placeholder="Buscar por nome ou CPF/CNPJ" value="${state.search}"></div>
+      ${list.length===0?`<div class="empty"><i class="ti ti-users" aria-hidden="true"></i>Nenhuma pessoa cadastrada ainda.</div>`:`
+      <table>
+        <thead><tr><th style="width:32%">Nome</th><th style="width:16%">Tipo</th><th style="width:18%">CPF/CNPJ</th><th style="width:18%">Contato</th><th style="width:8%">Status</th><th style="width:8%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(p=>`<tr>
+          <td>${p.nome}</td>
+          <td>${p.tipo==='fisica'?'Pessoa física':'Pessoa jurídica'}</td>
+          <td>${fmtDoc(p.documento)}</td>
+          <td>${p.telefone||p.email||'-'}</td>
+          <td><span class="badge ${p.status==='ativo'?'b-green':'b-gray'}">${p.status==='ativo'?'Ativo':'Inativo'}</span></td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-edit-pessoa="${p.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-pessoa="${p.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}
+        </tbody>
+      </table>`}
+    `;
+    document.getElementById('btn-new-pessoa').addEventListener('click',()=>openPessoaForm(null));
+    document.getElementById('btn-export-pessoa').addEventListener('click',()=>{
+      exportarExcel('pessoas.xlsx',state.pessoas.map(p=>({Nome:p.nome,Tipo:p.tipo==='fisica'?'Pessoa física':'Pessoa jurídica',Documento:p.documento||'',Telefone:p.telefone||'',Email:p.email||'',Status:p.status})));
+    });
+    document.getElementById('input-import-pessoa').addEventListener('change',e=>{
+      const file=e.target.files[0];
+      if(!file)return;
+      importarExcel(file,rows=>{
+        let count=0;
+        rows.forEach(r=>{
+          const nome=(r.Nome||r.nome||'').toString().trim();
+          if(!nome)return;
+          state.pessoas.push({id:uid(),tipo:(r.Tipo||'').toString().toLowerCase().includes('jurídica')?'juridica':'fisica',nome,documento:(r.Documento||r.documento||'').toString(),telefone:(r.Telefone||r.telefone||'').toString(),email:(r.Email||r.email||'').toString(),status:'ativo'});
+          count++;
+        });
+        persist();logAudit('Importação de pessoas via Excel',count+' registro(s)');renderView();
+      });
+    });
+    document.getElementById('search-pessoa').addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-edit-pessoa]').forEach(b=>b.addEventListener('click',()=>openPessoaForm(b.getAttribute('data-edit-pessoa'))));
+    root().querySelectorAll('[data-del-pessoa]').forEach(b=>b.addEventListener('click',()=>{
+      const id=b.getAttribute('data-del-pessoa');
+      state.pessoas=state.pessoas.filter(p=>p.id!==id);
+      persist();renderView();
+    }));
+  }
+
+  function openPessoaForm(id){
+    const p=id?state.pessoas.find(x=>x.id===id):{id:uid(),tipo:'fisica',nome:'',documento:'',telefone:'',email:'',status:'ativo'};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar pessoa':'Nova pessoa'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="row2">
+            <div class="field"><label>Tipo</label><select id="f-tipo"><option value="fisica" ${p.tipo==='fisica'?'selected':''}>Pessoa física</option><option value="juridica" ${p.tipo==='juridica'?'selected':''}>Pessoa jurídica</option></select></div>
+            <div class="field"><label>Status</label><select id="f-status"><option value="ativo" ${p.status==='ativo'?'selected':''}>Ativo</option><option value="inativo" ${p.status==='inativo'?'selected':''}>Inativo</option></select></div>
+          </div>
+          <div class="field"><label>Nome completo / razão social</label><input id="f-nome" value="${p.nome||''}" placeholder="Nome da pessoa ou empresa"></div>
+          <div class="field"><label>CPF / CNPJ</label><input id="f-doc" value="${p.documento||''}" placeholder="000.000.000-00"></div>
+          <div class="row2">
+            <div class="field"><label>Telefone</label><input id="f-tel" value="${p.telefone||''}" placeholder="(00) 00000-0000"></div>
+            <div class="field"><label>E-mail</label><input id="f-email" value="${p.email||''}" placeholder="nome@email.com"></div>
+          </div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const nome=overlay.querySelector('#f-nome').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!nome){errBox.innerHTML='<div class="err">Informe o nome antes de salvar.</div>';return;}
+      const data={id:p.id,tipo:overlay.querySelector('#f-tipo').value,status:overlay.querySelector('#f-status').value,nome,documento:overlay.querySelector('#f-doc').value.trim(),telefone:overlay.querySelector('#f-tel').value.trim(),email:overlay.querySelector('#f-email').value.trim()};
+      const idx=state.pessoas.findIndex(x=>x.id===p.id);
+      if(idx>=0){state.pessoas[idx]=data;logAudit('Pessoa editada',data.nome);}else{state.pessoas.push(data);logAudit('Pessoa criada',data.nome);}
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- PROCESSOS ----------
+  function renderProcessos(main){
+    const list=state.processos.filter(p=>!state.search||p.numeroCnj.includes(state.search)||p.tribunal.toLowerCase().includes(state.search.toLowerCase()));
+    main.innerHTML=`
+      <div class="toolbar">
+        <div><h3>Processos</h3><div class="sub">Processos judiciais e administrativos, com vínculo de pessoas por papel</div></div>
+        <button class="primary" id="btn-new-proc"><i class="ti ti-plus" aria-hidden="true"></i>Novo processo</button>
+      </div>
+      <div class="searchrow"><input id="search-proc" placeholder="Buscar por número CNJ ou tribunal" value="${state.search}"></div>
+      ${list.length===0?`<div class="empty"><i class="ti ti-gavel" aria-hidden="true"></i>Nenhum processo cadastrado ainda.</div>`:`
+      <table>
+        <thead><tr><th style="width:24%">Número CNJ</th><th style="width:20%">Tribunal</th><th style="width:16%">Status</th><th style="width:28%">Partes vinculadas</th><th style="width:12%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(p=>`<tr>
+          <td>${p.numeroCnj}</td>
+          <td>${p.tribunal}</td>
+          <td><span class="badge b-blue">${p.status}</span></td>
+          <td>${(p.vinculos||[]).map(v=>pessoaNome(v.pessoaId)+' ('+(PAPEIS.find(x=>x[0]===v.papel)||['',v.papel])[1]+')').join(', ')||'-'}</td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-edit-proc="${p.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-proc="${p.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}
+        </tbody>
+      </table>`}
+    `;
+    document.getElementById('btn-new-proc').addEventListener('click',()=>openProcessoForm(null));
+    document.getElementById('search-proc').addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-edit-proc]').forEach(b=>b.addEventListener('click',()=>openProcessoForm(b.getAttribute('data-edit-proc'))));
+    root().querySelectorAll('[data-del-proc]').forEach(b=>b.addEventListener('click',()=>{
+      state.processos=state.processos.filter(p=>p.id!==b.getAttribute('data-del-proc'));persist();renderView();
+    }));
+  }
+
+  function openProcessoForm(id){
+    const p=id?JSON.parse(JSON.stringify(state.processos.find(x=>x.id===id))):{id:uid(),numeroCnj:'',tribunal:'',status:'em andamento',vinculos:[]};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar processo':'Novo processo'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Número CNJ</label><input id="f-cnj" value="${p.numeroCnj}" placeholder="0000000-00.0000.0.00.0000"></div>
+          <div class="row2">
+            <div class="field"><label>Tribunal</label><input id="f-trib" value="${p.tribunal}" placeholder="TJCE, TRT7, etc."></div>
+            <div class="field"><label>Status</label><select id="f-stat"><option ${p.status==='em andamento'?'selected':''}>em andamento</option><option ${p.status==='suspenso'?'selected':''}>suspenso</option><option ${p.status==='arquivado'?'selected':''}>arquivado</option><option ${p.status==='transitado'?'selected':''}>transitado em julgado</option></select></div>
+          </div>
+          <div class="field"><label>Partes vinculadas</label>
+            <div class="vinclist" id="vinc-list"></div>
+            <button class="ghostbtn" id="add-vinc" style="margin-top:8px"><i class="ti ti-plus" aria-hidden="true"></i>Adicionar parte</button>
+          </div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+
+    function renderVinc(){
+      const box=overlay.querySelector('#vinc-list');
+      if(p.vinculos.length===0){box.innerHTML='<div style="font-size:12px;color:var(--text-muted)">Nenhuma parte vinculada ainda.</div>';return;}
+      box.innerHTML=p.vinculos.map((v,i)=>`
+        <div class="vincrow">
+          <select data-vidx="${i}" data-vfield="pessoaId">${state.pessoas.map(ps=>`<option value="${ps.id}" ${ps.id===v.pessoaId?'selected':''}>${ps.nome}</option>`).join('')}</select>
+          <select data-vidx="${i}" data-vfield="papel">${PAPEIS.map(pp=>`<option value="${pp[0]}" ${pp[0]===v.papel?'selected':''}>${pp[1]}</option>`).join('')}</select>
+          <button class="iconbtn danger" data-vdel="${i}" aria-label="Remover"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>`).join('');
+      box.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{
+        const i=+s.getAttribute('data-vidx');p.vinculos[i][s.getAttribute('data-vfield')]=s.value;
+      }));
+      box.querySelectorAll('[data-vdel]').forEach(b=>b.addEventListener('click',()=>{p.vinculos.splice(+b.getAttribute('data-vdel'),1);renderVinc();}));
+    }
+    renderVinc();
+
+    overlay.querySelector('#add-vinc').addEventListener('click',()=>{
+      if(state.pessoas.length===0){alert('Cadastre uma pessoa antes de vincular.');return;}
+      p.vinculos.push({pessoaId:state.pessoas[0].id,papel:'cliente'});renderVinc();
+    });
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const numeroCnj=overlay.querySelector('#f-cnj').value.trim();
+      const tribunal=overlay.querySelector('#f-trib').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!numeroCnj||!tribunal){errBox.innerHTML='<div class="err">Informe o número CNJ e o tribunal.</div>';return;}
+      const data={id:p.id,numeroCnj,tribunal,status:overlay.querySelector('#f-stat').value,vinculos:p.vinculos};
+      const idx=state.processos.findIndex(x=>x.id===p.id);
+      if(idx>=0){state.processos[idx]=data;logAudit('Processo editado',data.numeroCnj);}else{state.processos.push(data);logAudit('Processo criado',data.numeroCnj);}
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- CASOS ----------
+  function renderCasos(main){
+    const list=state.casos.filter(c=>!state.search||c.titulo.toLowerCase().includes(state.search.toLowerCase()));
+    main.innerHTML=`
+      <div class="toolbar">
+        <div><h3>Casos</h3><div class="sub">Consultas e demandas que ainda não viraram processo formal</div></div>
+        <button class="primary" id="btn-new-caso"><i class="ti ti-plus" aria-hidden="true"></i>Novo caso</button>
+      </div>
+      <div class="searchrow"><input id="search-caso" placeholder="Buscar por título" value="${state.search}"></div>
+      ${list.length===0?`<div class="empty"><i class="ti ti-briefcase" aria-hidden="true"></i>Nenhum caso cadastrado ainda.</div>`:`
+      <table>
+        <thead><tr><th style="width:30%">Título</th><th style="width:22%">Cliente</th><th style="width:16%">Área</th><th style="width:16%">Status</th><th style="width:16%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(c=>`<tr>
+          <td>${c.titulo}</td>
+          <td>${c.clienteId?pessoaNome(c.clienteId):'-'}</td>
+          <td>${c.area||'-'}</td>
+          <td><span class="badge b-amber">${c.status}</span></td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-edit-caso="${c.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-caso="${c.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}
+        </tbody>
+      </table>`}
+    `;
+    document.getElementById('btn-new-caso').addEventListener('click',()=>openCasoForm(null));
+    document.getElementById('search-caso').addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-edit-caso]').forEach(b=>b.addEventListener('click',()=>openCasoForm(b.getAttribute('data-edit-caso'))));
+    root().querySelectorAll('[data-del-caso]').forEach(b=>b.addEventListener('click',()=>{
+      state.casos=state.casos.filter(c=>c.id!==b.getAttribute('data-del-caso'));persist();renderView();
+    }));
+  }
+
+  function openCasoForm(id){
+    const c=id?state.casos.find(x=>x.id===id):{id:uid(),titulo:'',clienteId:state.pessoas[0]?state.pessoas[0].id:'',area:'',status:'em análise',relato:''};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar caso':'Novo caso'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Título</label><input id="f-titulo" value="${c.titulo}" placeholder="Ex: Cobrança indevida - Fulano"></div>
+          <div class="row2">
+            <div class="field"><label>Cliente</label><select id="f-cliente">${state.pessoas.length===0?'<option value="">Nenhuma pessoa cadastrada</option>':state.pessoas.map(p=>`<option value="${p.id}" ${p.id===c.clienteId?'selected':''}>${p.nome}</option>`).join('')}</select></div>
+            <div class="field"><label>Área</label><input id="f-area" value="${c.area||''}" placeholder="Ex: Direito do Consumidor"></div>
+          </div>
+          <div class="field"><label>Status</label><select id="f-stat"><option ${c.status==='em análise'?'selected':''}>em análise</option><option ${c.status==='aguardando documentos'?'selected':''}>aguardando documentos</option><option ${c.status==='convertido em processo'?'selected':''}>convertido em processo</option><option ${c.status==='encerrado'?'selected':''}>encerrado</option></select></div>
+          <div class="field"><label>Relato / orientação</label><textarea id="f-relato" placeholder="Resumo do relato do cliente e orientação jurídica">${c.relato||''}</textarea></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const titulo=overlay.querySelector('#f-titulo').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!titulo){errBox.innerHTML='<div class="err">Informe o título do caso.</div>';return;}
+      const data={id:c.id,titulo,clienteId:overlay.querySelector('#f-cliente').value,area:overlay.querySelector('#f-area').value.trim(),status:overlay.querySelector('#f-stat').value,relato:overlay.querySelector('#f-relato').value.trim()};
+      const idx=state.casos.findIndex(x=>x.id===c.id);
+      if(idx>=0)state.casos[idx]=data;else state.casos.push(data);
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- PUBLICAÇÕES E ANDAMENTOS ----------
+  function renderAndamentos(main){
+    const procId=state.andamentoFiltroProc;
+    const list=state.andamentos.filter(a=>!procId||a.processoId===procId).sort((a,b)=>b.data.localeCompare(a.data));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Publicações e andamentos</h3><div class="sub">Movimentações do tribunal e andamentos internos do escritório</div></div>
+        <button class="primary" id="btn-new-and" ${state.processos.length===0?'disabled':''}><i class="ti ti-plus" aria-hidden="true"></i>Novo andamento</button>
+      </div>
+      <div class="searchrow"><select id="f-filtro-proc" style="max-width:320px"><option value="">Todos os processos</option>${state.processos.map(p=>`<option value="${p.id}" ${p.id===procId?'selected':''}>${p.numeroCnj}</option>`).join('')}</select></div>
+      ${state.processos.length===0?`<div class="empty"><i class="ti ti-timeline" aria-hidden="true"></i>Cadastre um processo antes de registrar andamentos.</div>`:
+      list.length===0?`<div class="empty"><i class="ti ti-timeline" aria-hidden="true"></i>Nenhum andamento registrado.</div>`:`
+      <table>
+        <thead><tr><th style="width:12%">Data</th><th style="width:16%">Processo</th><th style="width:10%">Origem</th><th style="width:38%">Descrição</th><th style="width:12%">Visível ao cliente</th><th style="width:12%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(a=>{const pr=state.processos.find(p=>p.id===a.processoId);return `<tr>
+          <td>${a.data}</td>
+          <td>${pr?pr.numeroCnj:'-'}</td>
+          <td><span class="badge ${a.origem==='tribunal'?'b-blue':'b-gray'}">${a.origem==='tribunal'?'Tribunal':'Interno'}</span></td>
+          <td>${a.descricao}</td>
+          <td>${a.visivelCliente?'<span class="badge b-green">Sim</span>':'<span class="badge b-gray">Não</span>'}</td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-view-and="${a.id}" aria-label="Ver"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-and="${a.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`}).join('')}
+        </tbody>
+      </table>`}
+    `;
+    if(state.processos.length>0)document.getElementById('btn-new-and').addEventListener('click',()=>openAndamentoForm());
+    document.getElementById('f-filtro-proc').addEventListener('change',e=>{state.andamentoFiltroProc=e.target.value||null;renderView();});
+    root().querySelectorAll('[data-view-and]').forEach(b=>b.addEventListener('click',()=>viewAndamento(b.getAttribute('data-view-and'))));
+    root().querySelectorAll('[data-del-and]').forEach(b=>b.addEventListener('click',()=>{
+      state.andamentos=state.andamentos.filter(a=>a.id!==b.getAttribute('data-del-and'));persist();renderView();
+    }));
+  }
+
+  function viewAndamento(id){
+    const a=state.andamentos.find(x=>x.id===id);
+    if(!a)return;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`<div class="modal">
+      <div class="modal-head"><h4>Andamento de ${a.data}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="modal-body">
+        <div class="field"><label>Descrição</label><div class="preview">${a.descricao.replace(/</g,'&lt;')}</div></div>
+        ${a.explicacaoCliente?`<div class="field" style="margin-top:12px"><label>Explicação em linguagem simples ao cliente</label><div class="preview">${a.explicacaoCliente.replace(/</g,'&lt;')}</div></div>`:''}
+      </div>
+      <div class="modal-foot"><button class="ghostbtn" id="btn-copy-and"><i class="ti ti-copy" aria-hidden="true"></i>Copiar</button><button class="ghostbtn" id="cancel-modal">Fechar</button></div>
+    </div>`;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#btn-copy-and').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(a.explicacaoCliente||a.descricao)}catch(e){}});
+  }
+
+  function openAndamentoForm(){
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    const hoje=new Date().toISOString().slice(0,10);
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Novo andamento</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="row2">
+            <div class="field"><label>Processo</label><select id="f-proc">${state.processos.map(p=>`<option value="${p.id}" ${p.id===state.andamentoFiltroProc?'selected':''}>${p.numeroCnj}</option>`).join('')}</select></div>
+            <div class="field"><label>Data</label><input type="date" id="f-data" value="${hoje}"></div>
+          </div>
+          <div class="field"><label>Origem</label><select id="f-origem"><option value="tribunal">Tribunal</option><option value="interno">Interno (escritório)</option></select></div>
+          <div class="field"><label>Descrição do andamento</label><textarea id="f-desc" placeholder="Texto oficial ou registro interno"></textarea></div>
+          <div class="field"><label>Explicação em linguagem simples ao cliente (opcional)</label><textarea id="f-expl" placeholder="Ex: O processo está aguardando a decisão do juiz sobre o seu pedido."></textarea></div>
+          <div class="field"><label><input type="checkbox" id="f-visivel" style="width:auto;margin-right:6px">Visível ao cliente (aparecerá no portal, quando disponível)</label></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const descricao=overlay.querySelector('#f-desc').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!descricao){errBox.innerHTML='<div class="err">Informe a descrição do andamento.</div>';return;}
+      state.andamentos.push({id:uid(),processoId:overlay.querySelector('#f-proc').value,data:overlay.querySelector('#f-data').value,origem:overlay.querySelector('#f-origem').value,descricao,explicacaoCliente:overlay.querySelector('#f-expl').value.trim(),visivelCliente:overlay.querySelector('#f-visivel').checked});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- ATENDIMENTOS ----------
+  function renderAtendimentos(main){
+    const list=state.atendimentos.filter(a=>!state.search||(pessoaNome(a.pessoaId)||'').toLowerCase().includes(state.search.toLowerCase())||a.relato.toLowerCase().includes(state.search.toLowerCase()));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Atendimentos</h3><div class="sub">Todo contato com o cliente começa aqui - triagem, relato e orientação inicial</div></div>
+        <button class="primary" id="btn-new-atend" ${state.pessoas.length===0?'disabled':''}><i class="ti ti-plus" aria-hidden="true"></i>Novo atendimento</button>
+      </div>
+      <div class="searchrow"><input id="search-atend" placeholder="Buscar por pessoa ou relato" value="${state.search}"></div>
+      ${state.pessoas.length===0?`<div class="empty"><i class="ti ti-headset" aria-hidden="true"></i>Cadastre uma pessoa antes de registrar um atendimento.</div>`:
+      list.length===0?`<div class="empty"><i class="ti ti-headset" aria-hidden="true"></i>Nenhum atendimento registrado.</div>`:`
+      <table>
+        <thead><tr><th style="width:12%">Data</th><th style="width:22%">Pessoa</th><th style="width:16%">Área</th><th style="width:16%">Urgência</th><th style="width:18%">Encaminhamento</th><th style="width:16%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(a=>`<tr>
+          <td>${a.data}</td>
+          <td>${pessoaNome(a.pessoaId)}</td>
+          <td>${a.area||'-'}</td>
+          <td><span class="badge ${a.urgencia==='alta'?'b-amber':'b-gray'}">${a.urgencia}</span></td>
+          <td>${a.encaminhamento==='caso'?'Virou caso':a.encaminhamento==='processo'?'Virou processo':'Encerrado no atendimento'}</td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-view-atend="${a.id}" aria-label="Ver"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            ${a.encaminhamento==='nenhum'?`<button class="iconbtn" data-conv-atend="${a.id}" aria-label="Converter"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>`:''}
+            <button class="iconbtn danger" data-del-atend="${a.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}
+        </tbody>
+      </table>`}
+    `;
+    if(state.pessoas.length>0)document.getElementById('btn-new-atend').addEventListener('click',()=>openAtendimentoForm());
+    const s=document.getElementById('search-atend');if(s)s.addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-view-atend]').forEach(b=>b.addEventListener('click',()=>viewAtendimento(b.getAttribute('data-view-atend'))));
+    root().querySelectorAll('[data-conv-atend]').forEach(b=>b.addEventListener('click',()=>openConversaoForm(b.getAttribute('data-conv-atend'))));
+    root().querySelectorAll('[data-del-atend]').forEach(b=>b.addEventListener('click',()=>{
+      state.atendimentos=state.atendimentos.filter(a=>a.id!==b.getAttribute('data-del-atend'));persist();renderView();
+    }));
+  }
+
+  function viewAtendimento(id){
+    const a=state.atendimentos.find(x=>x.id===id);
+    if(!a)return;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`<div class="modal">
+      <div class="modal-head"><h4>Atendimento - ${pessoaNome(a.pessoaId)}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="modal-body">
+        <div class="field"><label>Relato do cliente</label><div class="preview">${a.relato.replace(/</g,'&lt;')}</div></div>
+        <div class="field" style="margin-top:12px"><label>Orientação jurídica dada</label><div class="preview">${(a.orientacao||'(não registrada)').replace(/</g,'&lt;')}</div></div>
+      </div>
+      <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Fechar</button></div>
+    </div>`;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+  }
+
+  function openAtendimentoForm(){
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    const hoje=new Date().toISOString().slice(0,10);
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Novo atendimento</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="row2">
+            <div class="field"><label>Pessoa</label><select id="f-pessoa">${state.pessoas.map(p=>`<option value="${p.id}">${p.nome}</option>`).join('')}</select></div>
+            <div class="field"><label>Data</label><input type="date" id="f-data" value="${hoje}"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Área jurídica</label><input id="f-area" placeholder="Ex: Direito de Família"></div>
+            <div class="field"><label>Urgência</label><select id="f-urg"><option value="normal">Normal</option><option value="alta">Alta (há prazo em curso)</option></select></div>
+          </div>
+          <div class="field"><label>Relato do cliente</label><textarea id="f-relato" placeholder="Descreva o que o cliente relatou"></textarea></div>
+          <div class="field"><label>Orientação jurídica dada</label><textarea id="f-orient" placeholder="Orientação inicial fornecida ao cliente, sem prometer resultado"></textarea></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const relato=overlay.querySelector('#f-relato').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!relato){errBox.innerHTML='<div class="err">Informe o relato do cliente.</div>';return;}
+      state.atendimentos.push({id:uid(),pessoaId:overlay.querySelector('#f-pessoa').value,data:overlay.querySelector('#f-data').value,area:overlay.querySelector('#f-area').value.trim(),urgencia:overlay.querySelector('#f-urg').value,relato,orientacao:overlay.querySelector('#f-orient').value.trim(),encaminhamento:'nenhum'});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  function openConversaoForm(id){
+    const a=state.atendimentos.find(x=>x.id===id);
+    if(!a)return;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Converter atendimento</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Transformar este atendimento em</label>
+            <select id="f-tipo"><option value="caso">Caso</option><option value="processo">Processo (número CNJ já existente ou novo)</option><option value="encerrar">Encerrar aqui mesmo (não vira caso nem processo)</option></select>
+          </div>
+          <div id="extra-fields"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Confirmar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    function renderExtra(){
+      const tipo=overlay.querySelector('#f-tipo').value;
+      const box=overlay.querySelector('#extra-fields');
+      if(tipo==='caso'){
+        box.innerHTML=`<div class="field"><label>Título do caso</label><input id="f-titulo" value="${a.area||'Caso de '+pessoaNome(a.pessoaId)}"></div>`;
+      }else if(tipo==='processo'){
+        box.innerHTML=`<div class="row2"><div class="field"><label>Número CNJ</label><input id="f-cnj" placeholder="0000000-00.0000.0.00.0000"></div><div class="field"><label>Tribunal</label><input id="f-trib" placeholder="TJCE, TRT7, etc."></div></div>`;
+      }else{box.innerHTML='';}
+    }
+    renderExtra();
+    overlay.querySelector('#f-tipo').addEventListener('change',renderExtra);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const tipo=overlay.querySelector('#f-tipo').value;
+      const errBox=overlay.querySelector('#form-err');
+      if(tipo==='caso'){
+        const titulo=overlay.querySelector('#f-titulo').value.trim();
+        if(!titulo){errBox.innerHTML='<div class="err">Informe o título do caso.</div>';return;}
+        state.casos.push({id:uid(),titulo,clienteId:a.pessoaId,area:a.area,status:'em análise',relato:a.relato});
+        a.encaminhamento='caso';
+      }else if(tipo==='processo'){
+        const numeroCnj=overlay.querySelector('#f-cnj').value.trim();
+        const tribunal=overlay.querySelector('#f-trib').value.trim();
+        if(!numeroCnj||!tribunal){errBox.innerHTML='<div class="err">Informe o número CNJ e o tribunal.</div>';return;}
+        state.processos.push({id:uid(),numeroCnj,tribunal,status:'em andamento',vinculos:[{pessoaId:a.pessoaId,papel:'cliente'}]});
+        a.encaminhamento='processo';
+      }else{
+        a.encaminhamento='encerrado';
+      }
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- FINANCEIRO ----------
+  function gerarParcelas(valorTotal,numParcelas,dataBase){
+    const parcelas=[];
+    const base=new Date(dataBase);
+    const valorParcela=Math.round((valorTotal/numParcelas)*100)/100;
+    for(let i=0;i<numParcelas;i++){
+      const venc=new Date(base);venc.setMonth(venc.getMonth()+i);
+      parcelas.push({numero:i+1,valor:valorParcela,vencimento:venc.toISOString().slice(0,10),pago:false});
+    }
+    return parcelas;
+  }
+
+  function renderFinanceiro(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Financeiro</h3><div class="sub">Contratos de honorários com parcelamento e carnê, e despesas do escritório</div></div>
+        <button class="primary" id="btn-new-fin">${state.financeiroTab==='contratos'?'<i class="ti ti-plus" aria-hidden="true"></i>Novo contrato':'<i class="ti ti-plus" aria-hidden="true"></i>Nova despesa'}</button>
+      </div>
+      <div class="tabsrow">
+        <button class="tabbtn ${state.financeiroTab==='contratos'?'active':''}" data-fintab="contratos">Contratos de honorários</button>
+        <button class="tabbtn ${state.financeiroTab==='despesas'?'active':''}" data-fintab="despesas">Despesas do escritório</button>
+      </div>
+      <div id="fin-body"></div>
+    `;
+    root().querySelectorAll('[data-fintab]').forEach(b=>b.addEventListener('click',()=>{state.financeiroTab=b.getAttribute('data-fintab');renderView();}));
+    document.getElementById('btn-new-fin').addEventListener('click',()=>{
+      if(state.financeiroTab==='contratos')openContratoForm();else openDespesaForm();
+    });
+    if(state.financeiroTab==='contratos')renderContratos();else renderDespesas();
+  }
+
+  function renderContratos(){
+    const box=document.getElementById('fin-body');
+    if(state.contratos.length===0){box.innerHTML=`<div class="empty"><i class="ti ti-file-invoice" aria-hidden="true"></i>Nenhum contrato de honorários cadastrado.</div>`;return;}
+    box.innerHTML=`<table>
+      <thead><tr><th style="width:24%">Cliente</th><th style="width:16%">Valor total</th><th style="width:14%">Parcelas</th><th style="width:16%">Recebido</th><th style="width:16%">Situação</th><th style="width:14%">Ações</th></tr></thead>
+      <tbody>
+      ${state.contratos.map(c=>{
+        const pagas=c.parcelas.filter(p=>p.pago).length;
+        const recebido=c.parcelas.filter(p=>p.pago).reduce((s,p)=>s+p.valor,0);
+        const quitado=pagas===c.parcelas.length;
+        return `<tr>
+          <td>${pessoaNome(c.pessoaId)}</td>
+          <td>R$ ${c.valorTotal.toFixed(2)}</td>
+          <td>${pagas}/${c.parcelas.length}</td>
+          <td>R$ ${recebido.toFixed(2)}</td>
+          <td><span class="badge ${quitado?'b-green':'b-amber'}">${quitado?'Quitado':'Em aberto'}</span></td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-view-contrato="${c.id}" aria-label="Ver carnê"><i class="ti ti-eye" aria-hidden="true"></i></button>
+            <button class="iconbtn" data-edit-contrato="${c.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-contrato="${c.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`;
+      }).join('')}
+      </tbody>
+    </table>`;
+    box.querySelectorAll('[data-view-contrato]').forEach(b=>b.addEventListener('click',()=>viewCarne(b.getAttribute('data-view-contrato'))));
+    box.querySelectorAll('[data-edit-contrato]').forEach(b=>b.addEventListener('click',()=>openContratoForm(b.getAttribute('data-edit-contrato'))));
+    box.querySelectorAll('[data-del-contrato]').forEach(b=>b.addEventListener('click',()=>{
+      state.contratos=state.contratos.filter(c=>c.id!==b.getAttribute('data-del-contrato'));persist();renderView();
+    }));
+  }
+
+  function viewCarne(id){
+    const c=state.contratos.find(x=>x.id===id);
+    if(!c)return;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`<div class="modal">
+      <div class="modal-head"><h4>Carnê - ${pessoaNome(c.pessoaId)}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+      <div class="modal-body">
+        <table><thead><tr><th>Parcela</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th></tr></thead>
+        <tbody>${c.parcelas.map((p,i)=>`<tr>
+          <td>${p.numero}</td><td>${p.vencimento}</td><td>R$ ${p.valor.toFixed(2)}</td>
+          <td><span class="badge ${p.pago?'b-green':'b-amber'}">${p.pago?'Pago':'Em aberto'}</span></td>
+          <td><button class="ghostbtn" data-toggle-parc="${i}">${p.pago?'Marcar em aberto':'Marcar pago'}</button></td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+      <div class="modal-foot"><button class="ghostbtn" id="btn-print-carne"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir carnê</button><button class="ghostbtn" id="cancel-modal">Fechar</button></div>
+    </div>`;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#btn-print-carne').addEventListener('click',()=>{
+      const corpo=`<p>Cliente: ${pessoaNome(c.pessoaId)}</p><table border="1" cellpadding="6" style="border-collapse:collapse;width:100%"><tr><th>Parcela</th><th>Vencimento</th><th>Valor</th></tr>${c.parcelas.map(p=>`<tr><td>${p.numero}</td><td>${p.vencimento}</td><td>R$ ${p.valor.toFixed(2)}</td></tr>`).join('')}</table>`;
+      abrirImpressao('Carnê de honorários',corpo,null);
+    });
+    overlay.querySelectorAll('[data-toggle-parc]').forEach(b=>b.addEventListener('click',()=>{
+      const i=+b.getAttribute('data-toggle-parc');c.parcelas[i].pago=!c.parcelas[i].pago;persist();overlay.remove();viewCarne(id);renderView();
+    }));
+  }
+
+  function openContratoForm(id){
+    const c=id?JSON.parse(JSON.stringify(state.contratos.find(x=>x.id===id))):null;
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    const hoje=new Date().toISOString().slice(0,10);
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar contrato':'Novo contrato de honorários'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Cliente</label><select id="f-pessoa" ${id?'disabled':''}>${state.pessoas.map(p=>`<option value="${p.id}" ${c&&p.id===c.pessoaId?'selected':''}>${p.nome}</option>`).join('')}</select></div>
+          <div class="row2">
+            <div class="field"><label>Valor total (R$)</label><input type="number" step="0.01" id="f-valor" value="${c?c.valorTotal:''}" ${id?'disabled':''}></div>
+            <div class="field"><label>Número de parcelas</label><input type="number" min="1" id="f-parcelas" value="${c?c.parcelas.length:1}" ${id?'disabled':''}></div>
+          </div>
+          <div class="field"><label>Data da primeira parcela</label><input type="date" id="f-data" value="${c?c.parcelas[0].vencimento:hoje}" ${id?'disabled':''}></div>
+          ${id?'<div style="font-size:12px;color:var(--text-muted)">Para alterar valor ou número de parcelas, exclua e recrie o contrato.</div>':''}
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      if(id){overlay.remove();return;}
+      const valor=parseFloat(overlay.querySelector('#f-valor').value);
+      const numParc=parseInt(overlay.querySelector('#f-parcelas').value);
+      const errBox=overlay.querySelector('#form-err');
+      if(!valor||valor<=0||!numParc||numParc<=0){errBox.innerHTML='<div class="err">Informe um valor total e número de parcelas válidos.</div>';return;}
+      state.contratos.push({id:uid(),pessoaId:overlay.querySelector('#f-pessoa').value,valorTotal:valor,parcelas:gerarParcelas(valor,numParc,overlay.querySelector('#f-data').value)});
+      logAudit('Contrato de honorários criado',pessoaNome(overlay.querySelector('#f-pessoa').value)+' - R$ '+valor.toFixed(2));
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  function renderDespesas(){
+    const box=document.getElementById('fin-body');
+    if(state.despesas.length===0){box.innerHTML=`<div class="empty"><i class="ti ti-receipt" aria-hidden="true"></i>Nenhuma despesa registrada.</div>`;return;}
+    const total=state.despesas.reduce((s,d)=>s+d.valor,0);
+    box.innerHTML=`<div class="metrics" style="grid-template-columns:1fr"><div class="mcard"><div class="n">R$ ${total.toFixed(2)}</div><div class="l">Total de despesas registradas</div></div></div>
+    <table><thead><tr><th style="width:16%">Data</th><th style="width:28%">Descrição</th><th style="width:20%">Categoria</th><th style="width:20%">Valor</th><th style="width:16%">Ações</th></tr></thead>
+    <tbody>${state.despesas.map(d=>`<tr>
+      <td>${d.data}</td><td>${d.descricao}</td><td>${d.categoria}</td><td>R$ ${d.valor.toFixed(2)}</td>
+      <td><button class="iconbtn danger" data-del-desp="${d.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button></td>
+    </tr>`).join('')}</tbody></table>`;
+    box.querySelectorAll('[data-del-desp]').forEach(b=>b.addEventListener('click',()=>{
+      state.despesas=state.despesas.filter(d=>d.id!==b.getAttribute('data-del-desp'));persist();renderView();
+    }));
+  }
+
+  function openDespesaForm(){
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    const hoje=new Date().toISOString().slice(0,10);
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Nova despesa</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="row2">
+            <div class="field"><label>Data</label><input type="date" id="f-data" value="${hoje}"></div>
+            <div class="field"><label>Valor (R$)</label><input type="number" step="0.01" id="f-valor"></div>
+          </div>
+          <div class="field"><label>Categoria</label><select id="f-cat"><option>Aluguel</option><option>Água</option><option>Luz</option><option>Internet</option><option>Colaboradores</option><option>Material de escritório</option><option>Outros</option></select></div>
+          <div class="field"><label>Descrição</label><input id="f-desc" placeholder="Ex: Conta de energia - agosto"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const valor=parseFloat(overlay.querySelector('#f-valor').value);
+      const errBox=overlay.querySelector('#form-err');
+      if(!valor||valor<=0){errBox.innerHTML='<div class="err">Informe um valor válido.</div>';return;}
+      state.despesas.push({id:uid(),data:overlay.querySelector('#f-data').value,valor,categoria:overlay.querySelector('#f-cat').value,descricao:overlay.querySelector('#f-desc').value.trim()});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- TAREFAS (KANBAN) ----------
+  const COLS=[['afazer','A fazer'],['andamento','Em andamento'],['concluido','Concluído']];
+  function renderTarefas(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Tarefas</h3><div class="sub">Quadro Kanban da equipe - arraste os cartões entre as colunas</div></div>
+        <button class="primary" id="btn-new-tarefa"><i class="ti ti-plus" aria-hidden="true"></i>Nova tarefa</button>
+      </div>
+      <div class="kanban">
+        ${COLS.map(([key,label])=>`<div class="kcol" data-col="${key}"><h5>${label} (${state.tarefas.filter(t=>t.status===key).length})</h5><div class="kcards" data-colbody="${key}"></div></div>`).join('')}
+      </div>
+    `;
+    document.getElementById('btn-new-tarefa').addEventListener('click',()=>openTarefaForm());
+    COLS.forEach(([key])=>{
+      const body=root().querySelector(`[data-colbody="${key}"]`);
+      const tarefas=state.tarefas.filter(t=>t.status===key);
+      if(tarefas.length===0){body.innerHTML='<div style="font-size:12px;color:var(--text-muted);padding:6px 4px">Sem tarefas.</div>';}
+      else body.innerHTML=tarefas.map(t=>`<div class="kcard" draggable="true" data-tid="${t.id}">
+        <div class="kt">${t.titulo}</div>
+        <div class="kd">${t.prazo?'Prazo: '+t.prazo:'Sem prazo'}${t.responsavel?' · '+t.responsavel:''}</div>
+      </div>`).join('');
+      const col=root().querySelector(`[data-col="${key}"]`);
+      col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('dragover');});
+      col.addEventListener('dragleave',()=>col.classList.remove('dragover'));
+      col.addEventListener('drop',e=>{
+        e.preventDefault();col.classList.remove('dragover');
+        const tid=e.dataTransfer.getData('text/plain');
+        const t=state.tarefas.find(x=>x.id===tid);
+        if(t){t.status=key;persist();renderView();}
+      });
+    });
+    root().querySelectorAll('[data-tid]').forEach(card=>{
+      card.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',card.getAttribute('data-tid'));card.classList.add('dragging');});
+      card.addEventListener('dragend',()=>card.classList.remove('dragging'));
+      card.addEventListener('click',()=>openTarefaForm(card.getAttribute('data-tid')));
+    });
+  }
+
+  function openTarefaForm(id){
+    const t=id?state.tarefas.find(x=>x.id===id):{id:uid(),titulo:'',responsavel:'',prazo:'',status:'afazer'};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar tarefa':'Nova tarefa'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Título</label><input id="f-titulo" value="${t.titulo}" placeholder="Ex: Revisar prazo do processo X"></div>
+          <div class="row2">
+            <div class="field"><label>Responsável</label><input id="f-resp" value="${t.responsavel||''}" placeholder="Nome do responsável"></div>
+            <div class="field"><label>Prazo</label><input type="date" id="f-prazo" value="${t.prazo||''}"></div>
+          </div>
+          <div class="field"><label>Coluna</label><select id="f-status">${COLS.map(([k,l])=>`<option value="${k}" ${t.status===k?'selected':''}>${l}</option>`).join('')}</select></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot">
+          ${id?'<button class="ghostbtn" id="del-modal" style="color:var(--text-danger)">Excluir</button>':''}
+          <button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    const delBtn=overlay.querySelector('#del-modal');
+    if(delBtn)delBtn.addEventListener('click',()=>{state.tarefas=state.tarefas.filter(x=>x.id!==t.id);persist();overlay.remove();renderView();});
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const titulo=overlay.querySelector('#f-titulo').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!titulo){errBox.innerHTML='<div class="err">Informe o título da tarefa.</div>';return;}
+      const data={id:t.id,titulo,responsavel:overlay.querySelector('#f-resp').value.trim(),prazo:overlay.querySelector('#f-prazo').value,status:overlay.querySelector('#f-status').value};
+      const idx=state.tarefas.findIndex(x=>x.id===t.id);
+      if(idx>=0)state.tarefas[idx]=data;else state.tarefas.push(data);
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- AGENDA ----------
+  function renderAgenda(main){
+    const compromissos=state.compromissos.map(c=>({...c,tipo:'compromisso'}));
+    const prazosDeProcesso=[];
+    const eventos=[...compromissos,...prazosDeProcesso].sort((a,b)=>a.data.localeCompare(b.data));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Agenda</h3><div class="sub">Compromissos e prazos da equipe</div></div>
+        <button class="primary" id="btn-new-compr"><i class="ti ti-plus" aria-hidden="true"></i>Novo compromisso</button>
+      </div>
+      ${eventos.length===0?`<div class="empty"><i class="ti ti-calendar" aria-hidden="true"></i>Nenhum compromisso na agenda.</div>`:
+      eventos.map(e=>`<div class="agendaitem">
+        <div class="adate">${e.data}</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:500">${e.titulo}</div>
+          <div style="font-size:12px;color:var(--text-secondary)">${e.hora?e.hora+' · ':''}${e.local||''}</div>
+        </div>
+        <button class="iconbtn danger" data-del-compr="${e.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>`).join('')}
+    `;
+    document.getElementById('btn-new-compr').addEventListener('click',()=>openCompromissoForm());
+    root().querySelectorAll('[data-del-compr]').forEach(b=>b.addEventListener('click',()=>{
+      state.compromissos=state.compromissos.filter(c=>c.id!==b.getAttribute('data-del-compr'));persist();renderView();
+    }));
+  }
+
+  function openCompromissoForm(){
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    const hoje=new Date().toISOString().slice(0,10);
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>Novo compromisso</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Título</label><input id="f-titulo" placeholder="Ex: Audiência - Processo 000123"></div>
+          <div class="row2">
+            <div class="field"><label>Data</label><input type="date" id="f-data" value="${hoje}"></div>
+            <div class="field"><label>Hora</label><input type="time" id="f-hora"></div>
+          </div>
+          <div class="field"><label>Local</label><input id="f-local" placeholder="Ex: Fórum de Tianguá, sala 3"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const titulo=overlay.querySelector('#f-titulo').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!titulo){errBox.innerHTML='<div class="err">Informe o título do compromisso.</div>';return;}
+      state.compromissos.push({id:uid(),titulo,data:overlay.querySelector('#f-data').value,hora:overlay.querySelector('#f-hora').value,local:overlay.querySelector('#f-local').value.trim()});
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- USUÁRIOS ----------
+  const PERFIS=[['admin','Administrador'],['advogado','Advogado'],['secretaria','Secretaria'],['financeiro','Financeiro']];
+  function renderUsuarios(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Usuários</h3><div class="sub">Equipe com acesso ao sistema e seus perfis de permissão</div></div>
+        <button class="primary" id="btn-new-user"><i class="ti ti-plus" aria-hidden="true"></i>Novo usuário</button>
+      </div>
+      <table>
+        <thead><tr><th style="width:30%">Nome</th><th style="width:24%">Perfil</th><th style="width:26%">E-mail</th><th style="width:10%">Status</th><th style="width:10%">Ações</th></tr></thead>
+        <tbody>${state.usuarios.map(u=>`<tr>
+          <td>${u.nome}</td>
+          <td><span class="badge b-blue">${(PERFIS.find(p=>p[0]===u.perfil)||['',u.perfil])[1]}</span></td>
+          <td>${u.email}</td>
+          <td><span class="badge ${u.status==='ativo'?'b-green':'b-gray'}">${u.status==='ativo'?'Ativo':'Inativo'}</span></td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-edit-user="${u.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-user="${u.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    `;
+    document.getElementById('btn-new-user').addEventListener('click',()=>openUsuarioForm());
+    root().querySelectorAll('[data-edit-user]').forEach(b=>b.addEventListener('click',()=>openUsuarioForm(b.getAttribute('data-edit-user'))));
+    root().querySelectorAll('[data-del-user]').forEach(b=>b.addEventListener('click',()=>{
+      state.usuarios=state.usuarios.filter(u=>u.id!==b.getAttribute('data-del-user'));logAudit('Usuário removido','');persist();renderView();
+    }));
+  }
+
+  function openUsuarioForm(id){
+    const u=id?state.usuarios.find(x=>x.id===id):{id:uid(),nome:'',perfil:'advogado',email:'',status:'ativo'};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar usuário':'Novo usuário'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Nome</label><input id="f-nome" value="${u.nome}"></div>
+          <div class="row2">
+            <div class="field"><label>Perfil</label><select id="f-perfil">${PERFIS.map(p=>`<option value="${p[0]}" ${u.perfil===p[0]?'selected':''}>${p[1]}</option>`).join('')}</select></div>
+            <div class="field"><label>Status</label><select id="f-status"><option value="ativo" ${u.status==='ativo'?'selected':''}>Ativo</option><option value="inativo" ${u.status==='inativo'?'selected':''}>Inativo</option></select></div>
+          </div>
+          <div class="field"><label>E-mail</label><input id="f-email" value="${u.email}"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const nome=overlay.querySelector('#f-nome').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!nome){errBox.innerHTML='<div class="err">Informe o nome do usuário.</div>';return;}
+      const data={id:u.id,nome,perfil:overlay.querySelector('#f-perfil').value,status:overlay.querySelector('#f-status').value,email:overlay.querySelector('#f-email').value.trim()};
+      const idx=state.usuarios.findIndex(x=>x.id===u.id);
+      if(idx>=0)state.usuarios[idx]=data;else state.usuarios.push(data);
+      logAudit(idx>=0?'Usuário editado':'Usuário criado',nome);
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- AUDITORIA ----------
+  function renderAuditoria(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Auditoria</h3><div class="sub">Registro automático das ações realizadas no sistema</div></div></div>
+      ${state.auditoria.length===0?`<div class="empty"><i class="ti ti-history" aria-hidden="true"></i>Nenhuma ação registrada ainda. As ações de criação e edição de pessoas, processos e contratos passam a ser registradas automaticamente a partir de agora.</div>`:`
+      <table>
+        <thead><tr><th style="width:22%">Data e hora</th><th style="width:26%">Ação</th><th style="width:52%">Detalhe</th></tr></thead>
+        <tbody>${state.auditoria.map(a=>`<tr><td>${a.data}</td><td>${a.acao}</td><td>${a.detalhe||'-'}</td></tr>`).join('')}</tbody>
+      </table>`}
+    `;
+  }
+
+  // ---------- CRM / CAPTAÇÃO ----------
+  const ETAPAS=[['novo','Novo contato'],['qualificacao','Em qualificação'],['proposta','Proposta enviada'],['fechado','Contratado']];
+  function renderCrm(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Captação</h3><div class="sub">Casos potenciais em captação, do primeiro contato até o contrato</div></div>
+        <button class="primary" id="btn-new-op"><i class="ti ti-plus" aria-hidden="true"></i>Novo caso potencial</button>
+      </div>
+      <div class="funil">
+        ${ETAPAS.map(([key,label])=>{
+          const items=state.oportunidades.filter(o=>o.etapa===key);
+          const total=items.reduce((s,o)=>s+(o.valorEstimado||0),0);
+          return `<div class="kcol" data-etapa="${key}"><h5>${label} (${items.length})</h5>
+          <div style="font-size:11px;color:var(--text-secondary);margin:-6px 0 8px 4px">Estimativa: R$ ${total.toFixed(2)}</div>
+          <div class="kcards">${items.map(o=>`<div class="kcard" data-op="${o.id}">
+            <div class="kt">${o.titulo}</div>
+            <div class="kd">${o.contato||'-'}${o.valorEstimado?' · R$ '+o.valorEstimado.toFixed(2):''}</div>
+          </div>`).join('')||'<div style="font-size:12px;color:var(--text-muted);padding:6px 4px">Sem itens.</div>'}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('btn-new-op').addEventListener('click',()=>openOportunidadeForm());
+    root().querySelectorAll('[data-op]').forEach(c=>c.addEventListener('click',()=>openOportunidadeForm(c.getAttribute('data-op'))));
+  }
+
+  function openOportunidadeForm(id){
+    const o=id?state.oportunidades.find(x=>x.id===id):{id:uid(),titulo:'',contato:'',valorEstimado:'',etapa:'novo'};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar caso potencial':'Novo caso potencial'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="field"><label>Título</label><input id="f-titulo" value="${o.titulo}" placeholder="Ex: Possível ação trabalhista - Fulano"></div>
+          <div class="row2">
+            <div class="field"><label>Contato</label><input id="f-contato" value="${o.contato||''}" placeholder="Nome ou telefone"></div>
+            <div class="field"><label>Estimativa ponderada (R$)</label><input type="number" step="0.01" id="f-valor" value="${o.valorEstimado||''}"></div>
+          </div>
+          <div class="field"><label>Etapa</label><select id="f-etapa">${ETAPAS.map(e=>`<option value="${e[0]}" ${o.etapa===e[0]?'selected':''}>${e[1]}</option>`).join('')}</select></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot">
+          ${id?'<button class="ghostbtn" id="del-modal" style="color:var(--text-danger)">Excluir</button>':''}
+          <button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    const delBtn=overlay.querySelector('#del-modal');
+    if(delBtn)delBtn.addEventListener('click',()=>{state.oportunidades=state.oportunidades.filter(x=>x.id!==o.id);persist();overlay.remove();renderView();});
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const titulo=overlay.querySelector('#f-titulo').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!titulo){errBox.innerHTML='<div class="err">Informe o título.</div>';return;}
+      const data={id:o.id,titulo,contato:overlay.querySelector('#f-contato').value.trim(),valorEstimado:parseFloat(overlay.querySelector('#f-valor').value)||0,etapa:overlay.querySelector('#f-etapa').value};
+      const idx=state.oportunidades.findIndex(x=>x.id===o.id);
+      if(idx>=0)state.oportunidades[idx]=data;else state.oportunidades.push(data);
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  // ---------- RELATÓRIOS GERENCIAIS ----------
+  function renderRelatorios(main){
+    const contagemPorArea={};
+    state.casos.forEach(c=>{const a=c.area||'Sem área';contagemPorArea[a]=(contagemPorArea[a]||0)+1});
+    const maxArea=Math.max(1,...Object.values(contagemPorArea));
+    const totalRecebido=state.contratos.reduce((s,c)=>s+c.parcelas.filter(p=>p.pago).reduce((s2,p)=>s2+p.valor,0),0);
+    const totalAReceber=state.contratos.reduce((s,c)=>s+c.parcelas.filter(p=>!p.pago).reduce((s2,p)=>s2+p.valor,0),0);
+    const totalDespesas=state.despesas.reduce((s,d)=>s+d.valor,0);
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Relatórios gerenciais</h3><div class="sub">Visão consolidada do escritório</div></div></div>
+      <div class="metrics">
+        <div class="mcard"><div class="n">${state.processos.length}</div><div class="l">Processos ativos</div></div>
+        <div class="mcard"><div class="n">${state.atendimentos.length}</div><div class="l">Atendimentos registrados</div></div>
+        <div class="mcard"><div class="n">${state.oportunidades.filter(o=>o.etapa==='fechado').length}</div><div class="l">Casos potenciais contratados</div></div>
+      </div>
+      <div class="rgrid">
+        <div class="panel">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Casos por área jurídica</div>
+          ${Object.keys(contagemPorArea).length===0?'<div style="font-size:12px;color:var(--text-muted)">Sem dados ainda.</div>':
+          Object.entries(contagemPorArea).map(([area,n])=>`<div class="barrow"><div class="blabel">${area}</div><div class="btrack"><div class="bfill" style="width:${(n/maxArea*100).toFixed(0)}%"></div></div><div class="bval">${n}</div></div>`).join('')}
+        </div>
+        <div class="panel">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Financeiro consolidado</div>
+          <div class="barrow"><div class="blabel">Recebido</div><div class="btrack"><div class="bfill" style="width:${totalRecebido+totalAReceber>0?(totalRecebido/(totalRecebido+totalAReceber)*100).toFixed(0):0}%"></div></div><div class="bval" style="width:70px">R$ ${totalRecebido.toFixed(2)}</div></div>
+          <div class="barrow"><div class="blabel">A receber</div><div class="btrack"><div class="bfill" style="width:${totalRecebido+totalAReceber>0?(totalAReceber/(totalRecebido+totalAReceber)*100).toFixed(0):0}%"></div></div><div class="bval" style="width:70px">R$ ${totalAReceber.toFixed(2)}</div></div>
+          <div class="barrow"><div class="blabel">Despesas</div><div class="btrack"><div class="bfill" style="width:100%;background:var(--pje-orange)"></div></div><div class="bval" style="width:70px">R$ ${totalDespesas.toFixed(2)}</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- COMUNICAÇÕES ----------
+  const ALERTAS_RAPIDOS=['Cliente na recepção','Chamar próximo cliente','Ligação para retornar','Documento pronto para retirada','Reunião em 5 minutos','Prazo vencendo hoje'];
+  function renderComunicacoes(main){
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Comunicações</h3><div class="sub">Mensagens internas da equipe e alertas rápidos</div></div></div>
+      <div class="panel" style="margin-bottom:16px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">Alertas rápidos</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${ALERTAS_RAPIDOS.map(a=>`<button class="ghostbtn" data-alerta="${a}">${a}</button>`).join('')}
+        </div>
+      </div>
+      <div class="field" style="display:flex;gap:8px;align-items:flex-end;margin-bottom:16px">
+        <div style="flex:1"><label>Mensagem para a equipe</label><input id="f-msg" placeholder="Escreva uma mensagem avulsa"></div>
+        <button class="primary" id="btn-send-msg">Enviar</button>
+      </div>
+      <div class="doclist">
+      ${state.mensagens.length===0?`<div class="empty"><i class="ti ti-message-circle" aria-hidden="true"></i>Nenhuma mensagem ainda.</div>`:
+      state.mensagens.slice().reverse().map(m=>`<div class="docrow"><i class="ti ti-message-circle" aria-hidden="true"></i><div class="dname">${m.texto}<div class="dcat">${m.data}</div></div></div>`).join('')}
+      </div>
+    `;
+    root().querySelectorAll('[data-alerta]').forEach(b=>b.addEventListener('click',()=>{
+      state.mensagens.push({id:uid(),texto:b.getAttribute('data-alerta'),data:new Date().toLocaleString('pt-BR')});
+      persist();renderView();
+    }));
+    document.getElementById('btn-send-msg').addEventListener('click',()=>{
+      const input=document.getElementById('f-msg');
+      const texto=input.value.trim();
+      if(!texto)return;
+      state.mensagens.push({id:uid(),texto,data:new Date().toLocaleString('pt-BR')});
+      persist();renderView();
+    });
+  }
+
+  // ---------- CONFIGURAÇÕES ----------
+  function renderConfiguracoes(main){
+    const c=state.config;
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Configurações</h3><div class="sub">Identidade do escritório usada em documentos e relatórios</div></div></div>
+      <div class="panel" style="max-width:480px">
+        <div class="field"><label>Nome do escritório</label><input id="f-nome" value="${c.nomeEscritorio||''}"></div>
+        <div class="row2">
+          <div class="field"><label>Registro OAB</label><input id="f-oab" value="${c.oab||''}"></div>
+          <div class="field"><label>Cidade/UF</label><input id="f-cidade" value="${c.cidade||''}"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Telefone</label><input id="f-tel" value="${c.telefone||''}"></div>
+          <div class="field"><label>E-mail</label><input id="f-email" value="${c.email||''}"></div>
+        </div>
+        <button class="primary" id="btn-save-config">Salvar</button>
+      </div>
+    `;
+    document.getElementById('btn-save-config').addEventListener('click',()=>{
+      state.config={nomeEscritorio:document.getElementById('f-nome').value.trim(),oab:document.getElementById('f-oab').value.trim(),cidade:document.getElementById('f-cidade').value.trim(),telefone:document.getElementById('f-tel').value.trim(),email:document.getElementById('f-email').value.trim()};
+      logAudit('Configurações atualizadas','');
+      persist();renderView();
+    });
+  }
+
+  // ---------- CENTRAL DE NOTIFICAÇÕES ----------
+  function gerarNotificacoesAutomaticas(){
+    const notifs=[];
+    const hoje=new Date();
+    state.compromissos.forEach(c=>{
+      const d=new Date(c.data);
+      const dias=Math.round((d-hoje)/86400000);
+      if(dias>=0&&dias<=3)notifs.push({tipo:'compromisso',texto:`Compromisso "${c.titulo}" em ${dias===0?'hoje':dias+' dia(s)'}`,prioridade:dias===0?'alta':'normal'});
+    });
+    state.tarefas.filter(t=>t.prazo&&t.status!=='concluido').forEach(t=>{
+      const d=new Date(t.prazo);
+      const dias=Math.round((d-hoje)/86400000);
+      if(dias<=3)notifs.push({tipo:'tarefa',texto:`Tarefa "${t.titulo}" com prazo ${dias<0?'vencido':dias===0?'hoje':'em '+dias+' dia(s)'}`,prioridade:dias<=0?'alta':'normal'});
+    });
+    state.contratos.forEach(c=>{
+      c.parcelas.filter(p=>!p.pago).forEach(p=>{
+        const d=new Date(p.vencimento);
+        const dias=Math.round((d-hoje)/86400000);
+        if(dias>=-7&&dias<=3)notifs.push({tipo:'financeiro',texto:`Parcela ${p.numero} de ${pessoaNome(c.pessoaId)} vence em ${dias<0?Math.abs(dias)+' dia(s) (atrasada)':dias===0?'hoje':dias+' dia(s)'}`,prioridade:dias<0?'alta':'normal'});
+      });
+    });
+    return notifs;
+  }
+
+  function renderNotificacoes(main){
+    const autos=gerarNotificacoesAutomaticas();
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Central de notificações</h3><div class="sub">Alertas automáticos de prazos, compromissos e financeiro</div></div></div>
+      ${autos.length===0?`<div class="empty"><i class="ti ti-bell" aria-hidden="true"></i>Nenhum alerta no momento.</div>`:`
+      <div class="doclist">${autos.sort((a,b)=>a.prioridade==='alta'?-1:1).map(n=>`<div class="docrow">
+        <i class="ti ${n.tipo==='compromisso'?'ti-calendar':n.tipo==='tarefa'?'ti-checklist':'ti-cash'}" aria-hidden="true"></i>
+        <div class="dname">${n.texto}</div>
+        <span class="badge ${n.prioridade==='alta'?'b-amber':'b-blue'}">${n.prioridade==='alta'?'Urgente':'Aviso'}</span>
+      </div>`).join('')}</div>`}
+    `;
+  }
+
+  // ---------- PORTAL DO CLIENTE (SIMULADO) ----------
+  function renderPortal(main){
+    const pessoaId=state.portalPessoaId||(state.pessoas[0]&&state.pessoas[0].id);
+    const meusProcessos=state.processos.filter(p=>(p.vinculos||[]).some(v=>v.pessoaId===pessoaId&&v.papel==='cliente'));
+    const meusCasos=state.casos.filter(c=>c.clienteId===pessoaId);
+    const meusAndamentos=state.andamentos.filter(a=>a.visivelCliente&&meusProcessos.some(p=>p.id===a.processoId)).sort((a,b)=>b.data.localeCompare(a.data));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Portal do cliente (simulação)</h3><div class="sub">Prévia do que este cliente veria ao entrar no portal - depende de servidor para funcionar de verdade</div></div>
+        <select id="f-simula-cliente" style="max-width:260px">${state.pessoas.map(p=>`<option value="${p.id}" ${p.id===pessoaId?'selected':''}>${p.nome}</option>`).join('')}</select>
+      </div>
+      <div class="panel" style="background:var(--pje-blue);color:#fff;margin-bottom:16px;padding:16px">
+        <div style="font-size:15px;font-weight:500">Olá, ${pessoaId?pessoaNome(pessoaId):'cliente'}</div>
+        <div style="font-size:12px;opacity:0.85;margin-top:2px">Iraldo Melo Advocacia - acompanhamento do seu caso</div>
+      </div>
+      <div class="rgrid">
+        <div class="panel">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Meus processos e casos</div>
+          ${meusProcessos.length===0&&meusCasos.length===0?'<div style="font-size:12px;color:var(--text-muted)">Nenhum processo ou caso vinculado.</div>':
+          [...meusProcessos.map(p=>`<div class="docrow"><i class="ti ti-gavel" aria-hidden="true"></i><div class="dname">${p.numeroCnj}<div class="dcat">${p.tribunal} · ${p.status}</div></div></div>`),
+           ...meusCasos.map(c=>`<div class="docrow"><i class="ti ti-briefcase" aria-hidden="true"></i><div class="dname">${c.titulo}<div class="dcat">${c.status}</div></div></div>`)].join('')}
+        </div>
+        <div class="panel">
+          <div style="font-size:13px;font-weight:500;margin-bottom:10px">Últimas atualizações</div>
+          ${meusAndamentos.length===0?'<div style="font-size:12px;color:var(--text-muted)">Nenhuma atualização visível ainda.</div>':
+          meusAndamentos.map(a=>`<div class="docrow"><i class="ti ti-timeline" aria-hidden="true"></i><div class="dname">${a.explicacaoCliente||a.descricao}<div class="dcat">${a.data}</div></div></div>`).join('')}
+        </div>
+      </div>
+    `;
+    document.getElementById('f-simula-cliente').addEventListener('change',e=>{state.portalPessoaId=e.target.value;renderView();});
+  }
+
+  // ---------- ARQUIVO / TOMBAMENTO ----------
+  const STATUS_INTERNO=['Protocolo','Tombamento','Digitalização','Análise','Elaboração de Peça','Correção de Peça','Com Pendência','Arquivado','Para Arquivamento'];
+  const CHECKLIST_ARQ=['Documentos digitalizados','Sistema atualizado','Prazos encerrados','Sem diligências pendentes','Honorários quitados/registrados','Originais devolvidos','Sentença/decisão anexada','Trânsito em julgado certificado','Cliente comunicado','Pasta identificada'];
+
+  function renderArquivo(main){
+    const list=state.pastas.filter(p=>!state.search||p.numeroPasta.toLowerCase().includes(state.search.toLowerCase())||(p.clienteId&&pessoaNome(p.clienteId).toLowerCase().includes(state.search.toLowerCase())));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Arquivo</h3><div class="sub">Gestão do acervo físico - autuação, tombamento e controle das pastas do escritório</div></div>
+        <button class="primary" id="btn-new-pasta"><i class="ti ti-plus" aria-hidden="true"></i>Nova pasta</button>
+      </div>
+      <div class="searchrow"><input id="search-pasta" placeholder="Buscar por número da pasta ou cliente" value="${state.search}"></div>
+      ${list.length===0?`<div class="empty"><i class="ti ti-archive" aria-hidden="true"></i>Nenhuma pasta cadastrada ainda.</div>`:`
+      <table>
+        <thead><tr><th style="width:12%">Pasta</th><th style="width:22%">Cliente</th><th style="width:16%">Local físico</th><th style="width:18%">Status interno</th><th style="width:20%">Responsável</th><th style="width:12%">Ações</th></tr></thead>
+        <tbody>
+        ${list.map(p=>`<tr>
+          <td>${p.numeroPasta}</td>
+          <td>${p.clienteId?pessoaNome(p.clienteId):'-'}</td>
+          <td>${[p.armario,p.prateleira,p.caixa].filter(Boolean).join(' / ')||'-'}</td>
+          <td><span class="badge ${p.statusInterno==='Arquivado'?'b-green':p.statusInterno==='Com Pendência'?'b-amber':'b-blue'}">${p.statusInterno}</span></td>
+          <td>${p.responsavel||'-'}</td>
+          <td><div class="actioncell">
+            <button class="iconbtn" data-edit-pasta="${p.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+            <button class="iconbtn danger" data-del-pasta="${p.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+          </div></td>
+        </tr>`).join('')}
+        </tbody>
+      </table>`}
+    `;
+    document.getElementById('btn-new-pasta').addEventListener('click',()=>openPastaForm());
+    document.getElementById('search-pasta').addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-edit-pasta]').forEach(b=>b.addEventListener('click',()=>openPastaForm(b.getAttribute('data-edit-pasta'))));
+    root().querySelectorAll('[data-del-pasta]').forEach(b=>b.addEventListener('click',()=>{
+      state.pastas=state.pastas.filter(p=>p.id!==b.getAttribute('data-del-pasta'));persist();renderView();
+    }));
+  }
+
+  function openPastaForm(id){
+    const p=id?JSON.parse(JSON.stringify(state.pastas.find(x=>x.id===id))):{id:uid(),numeroPasta:'',clienteId:state.pessoas[0]?state.pessoas[0].id:'',protocoloInterno:'',dataAbertura:new Date().toISOString().slice(0,10),tombamentoNumero:'',livro:'',folhas:'',linkPasta:'',armario:'',prateleira:'',caixa:'',responsavel:'',statusInterno:'Protocolo',documentosApresentados:'',observacoes:'',checklist:{}};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal" style="width:600px">
+        <div class="modal-head"><h4>${id?'Editar pasta':'Nova pasta'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="tabsrow">
+            <button class="tabbtn active" data-ptab="autuacao">Autuação</button>
+            <button class="tabbtn" data-ptab="local">Local físico</button>
+            <button class="tabbtn" data-ptab="checklist">Checklist de arquivamento</button>
+          </div>
+          <div id="ptab-body"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    let curTab='autuacao';
+    function renderTab(){
+      const box=overlay.querySelector('#ptab-body');
+      overlay.querySelectorAll('[data-ptab]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-ptab')===curTab));
+      if(curTab==='autuacao'){
+        box.innerHTML=`
+          <div class="row2">
+            <div class="field"><label>Número da pasta (aceita sufixo A/B/C)</label><input id="f-numpasta" value="${p.numeroPasta}" placeholder="Ex: 042-A"></div>
+            <div class="field"><label>Cliente</label><select id="f-cliente">${state.pessoas.length===0?'<option value="">Nenhuma pessoa cadastrada</option>':state.pessoas.map(ps=>`<option value="${ps.id}" ${ps.id===p.clienteId?'selected':''}>${ps.nome}</option>`).join('')}</select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Protocolo interno</label><input id="f-protocolo" value="${p.protocoloInterno}"></div>
+            <div class="field"><label>Data de abertura</label><input type="date" id="f-dataabertura" value="${p.dataAbertura}"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Tombamento nº</label><input id="f-tomb" value="${p.tombamentoNumero}"></div>
+            <div class="field"><label>Livro / Folhas</label><input id="f-livrofolhas" value="${p.livro}${p.folhas?' / '+p.folhas:''}" placeholder="Livro 3 / fls. 12"></div>
+          </div>
+          <div class="field"><label>Status interno</label><select id="f-statusinterno">${STATUS_INTERNO.map(s=>`<option ${p.statusInterno===s?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="field"><label>Link da pasta interna</label><input id="f-link" value="${p.linkPasta}" placeholder="Link do GED ou pasta de rede"></div>
+          <div class="field"><label>Responsável</label><input id="f-resp" value="${p.responsavel}"></div>
+          <div class="field"><label>Documentos apresentados</label><textarea id="f-docsapres">${p.documentosApresentados||''}</textarea></div>
+          <div class="field"><label>Observações</label><textarea id="f-obs">${p.observacoes||''}</textarea></div>
+        `;
+      }else if(curTab==='local'){
+        box.innerHTML=`
+          <div class="row2">
+            <div class="field"><label>Armário</label><input id="f-armario" value="${p.armario}"></div>
+            <div class="field"><label>Prateleira</label><input id="f-prateleira" value="${p.prateleira}"></div>
+          </div>
+          <div class="field"><label>Caixa</label><input id="f-caixa" value="${p.caixa}"></div>
+        `;
+      }else{
+        box.innerHTML=`<div class="vinclist">${CHECKLIST_ARQ.map((item,i)=>`
+          <label style="display:flex;align-items:center;gap:8px;background:var(--surface-1);padding:8px 10px;border-radius:var(--radius)">
+            <input type="checkbox" data-chk="${i}" style="width:auto" ${p.checklist[item]?'checked':''}>${item}
+          </label>`).join('')}</div>`;
+        box.querySelectorAll('[data-chk]').forEach(c=>c.addEventListener('change',()=>{p.checklist[CHECKLIST_ARQ[+c.getAttribute('data-chk')]]=c.checked;}));
+      }
+    }
+    renderTab();
+    overlay.querySelectorAll('[data-ptab]').forEach(b=>b.addEventListener('click',()=>{curTab=b.getAttribute('data-ptab');renderTab();}));
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      curTab='autuacao';renderTab();
+      const numeroPasta=overlay.querySelector('#f-numpasta').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!numeroPasta){errBox.innerHTML='<div class="err">Informe o número da pasta.</div>';return;}
+      const livrofolhas=overlay.querySelector('#f-livrofolhas').value.split('/');
+      const data={
+        id:p.id,numeroPasta,clienteId:overlay.querySelector('#f-cliente').value,
+        protocoloInterno:overlay.querySelector('#f-protocolo').value.trim(),
+        dataAbertura:overlay.querySelector('#f-dataabertura').value,
+        tombamentoNumero:overlay.querySelector('#f-tomb').value.trim(),
+        livro:(livrofolhas[0]||'').trim(),folhas:(livrofolhas[1]||'').trim(),
+        statusInterno:overlay.querySelector('#f-statusinterno').value,
+        linkPasta:overlay.querySelector('#f-link').value.trim(),
+        responsavel:overlay.querySelector('#f-resp').value.trim(),
+        documentosApresentados:overlay.querySelector('#f-docsapres').value.trim(),
+        observacoes:overlay.querySelector('#f-obs').value.trim(),
+        armario:p.armario,prateleira:p.prateleira,caixa:p.caixa,checklist:p.checklist
+      };
+      const idx=state.pastas.findIndex(x=>x.id===p.id);
+      if(idx>=0){state.pastas[idx]=data;logAudit('Pasta editada',numeroPasta);}else{state.pastas.push(data);logAudit('Pasta criada',numeroPasta);}
+      persist();overlay.remove();renderView();
+    });
+    overlay.addEventListener('input',e=>{
+      if(e.target.id==='f-armario')p.armario=e.target.value;
+      if(e.target.id==='f-prateleira')p.prateleira=e.target.value;
+      if(e.target.id==='f-caixa')p.caixa=e.target.value;
+    });
+  }
+
+  // ---------- CONTATOS / ESTRUTURA JUDICIÁRIA ----------
+  function renderContatos(main){
+    const list=state.tribunais.filter(t=>!state.search||t.nome.toLowerCase().includes(state.search.toLowerCase()));
+    main.innerHTML=`
+      <div class="toolbar"><div><h3>Contatos</h3><div class="sub">Estrutura judiciária - tribunais e instâncias de consulta rápida</div></div>
+        <button class="primary" id="btn-new-trib"><i class="ti ti-plus" aria-hidden="true"></i>Novo tribunal/órgão</button>
+      </div>
+      <div class="searchrow"><input id="search-trib" placeholder="Buscar por nome" value="${state.search}"></div>
+      ${list.length===0?`<div class="empty"><i class="ti ti-building-bank" aria-hidden="true"></i>Nenhum tribunal cadastrado.</div>`:`
+      <div class="rgrid" style="grid-template-columns:repeat(2,1fr)">
+        ${list.map(t=>`<div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-size:14px;font-weight:500">${t.nome}</div>
+              <div style="font-size:12px;color:var(--text-secondary)">${t.instancia}</div>
+            </div>
+            <div class="actioncell">
+              <button class="iconbtn" data-edit-trib="${t.id}" aria-label="Editar"><i class="ti ti-edit" aria-hidden="true"></i></button>
+              <button class="iconbtn danger" data-del-trib="${t.id}" aria-label="Excluir"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          ${t.endereco?`<div style="font-size:12px;color:var(--text-secondary);margin-top:8px"><i class="ti ti-map-pin" style="font-size:14px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>${t.endereco}</div>`:''}
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            ${t.whatsapp?`<a href="https://wa.me/${t.whatsapp.replace(/\\D/g,'')}" class="ghostbtn" style="text-decoration:none"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>WhatsApp</a>`:''}
+            ${t.email?`<a href="mailto:${t.email}" class="ghostbtn" style="text-decoration:none"><i class="ti ti-mail" aria-hidden="true"></i>E-mail</a>`:''}
+            ${t.telefone?`<span class="ghostbtn" style="cursor:default"><i class="ti ti-phone" aria-hidden="true"></i>${t.telefone}</span>`:''}
+          </div>
+        </div>`).join('')}
+      </div>`}
+    `;
+    document.getElementById('btn-new-trib').addEventListener('click',()=>openTribunalForm());
+    document.getElementById('search-trib').addEventListener('input',e=>{state.search=e.target.value;renderView();});
+    root().querySelectorAll('[data-edit-trib]').forEach(b=>b.addEventListener('click',()=>openTribunalForm(b.getAttribute('data-edit-trib'))));
+    root().querySelectorAll('[data-del-trib]').forEach(b=>b.addEventListener('click',()=>{
+      state.tribunais=state.tribunais.filter(t=>t.id!==b.getAttribute('data-del-trib'));persist();renderView();
+    }));
+  }
+
+  function openTribunalForm(id){
+    const t=id?state.tribunais.find(x=>x.id===id):{id:uid(),nome:'',instancia:'1º Grau',endereco:'',telefone:'',email:'',whatsapp:''};
+    const overlay=document.createElement('div');
+    overlay.className='modal-wrap';
+    overlay.innerHTML=`
+      <div class="modal">
+        <div class="modal-head"><h4>${id?'Editar tribunal/órgão':'Novo tribunal/órgão'}</h4><button class="iconbtn" id="close-modal" style="background:transparent;border:none;color:#fff" aria-label="Fechar"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="modal-body">
+          <div class="row2">
+            <div class="field"><label>Nome</label><input id="f-nome" value="${t.nome}" placeholder="Ex: TJCE, TRT7, INSS"></div>
+            <div class="field"><label>Instância</label><select id="f-inst"><option ${t.instancia==='1º Grau'?'selected':''}>1º Grau</option><option ${t.instancia==='2º Grau'?'selected':''}>2º Grau</option><option ${t.instancia==='Superior'?'selected':''}>Superior</option><option ${t.instancia==='Administrativo'?'selected':''}>Administrativo</option></select></div>
+          </div>
+          <div class="field"><label>Endereço</label><input id="f-end" value="${t.endereco}"></div>
+          <div class="row2">
+            <div class="field"><label>Telefone</label><input id="f-tel" value="${t.telefone}"></div>
+            <div class="field"><label>WhatsApp (com DDD)</label><input id="f-whats" value="${t.whatsapp}" placeholder="88999990000"></div>
+          </div>
+          <div class="field"><label>E-mail</label><input id="f-email" value="${t.email}"></div>
+          <div id="form-err"></div>
+        </div>
+        <div class="modal-foot"><button class="ghostbtn" id="cancel-modal">Cancelar</button><button class="primary" id="save-modal">Salvar</button></div>
+      </div>
+    `;
+    document.getElementById('imadv-root').appendChild(overlay);
+    overlay.querySelector('#close-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#cancel-modal').addEventListener('click',()=>overlay.remove());
+    overlay.querySelector('#save-modal').addEventListener('click',()=>{
+      const nome=overlay.querySelector('#f-nome').value.trim();
+      const errBox=overlay.querySelector('#form-err');
+      if(!nome){errBox.innerHTML='<div class="err">Informe o nome do tribunal ou órgão.</div>';return;}
+      const data={id:t.id,nome,instancia:overlay.querySelector('#f-inst').value,endereco:overlay.querySelector('#f-end').value.trim(),telefone:overlay.querySelector('#f-tel').value.trim(),whatsapp:overlay.querySelector('#f-whats').value.trim(),email:overlay.querySelector('#f-email').value.trim()};
+      const idx=state.tribunais.findIndex(x=>x.id===t.id);
+      if(idx>=0)state.tribunais[idx]=data;else state.tribunais.push(data);
+      persist();overlay.remove();renderView();
+    });
+  }
+
+  load();
+})();
+</script>
